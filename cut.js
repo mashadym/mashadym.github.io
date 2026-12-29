@@ -121,7 +121,7 @@
     rr(x - 14, y - 71, 29, 5, 2.5); paint(C.gold, 1.8);
   }
 
-  // Маша: тёмные кудри, очки, лоскутное платье, фиолетовая сумка на цепочке
+  // Маша: тёмное каре, очки, лоскутное платье, фиолетовая сумка на цепочке
   function masha() {
     const d = now - last, bob = d < .3 ? Math.sin(d / .3 * Math.PI) * 3 : Math.sin(now * 2) * .8, win = end ? back((now - end - .6) / .45) : 0, joy = end && now > end + .8 ? Math.abs(Math.sin((now - end - .8) * 7)) * 5 : 0;
     g.save(); g.setTransform(ak, 0, 0, ak, ax, ay + 3 * ak); g.lineJoin = "round";
@@ -142,21 +142,18 @@
     path([[31, 107], [35, 104, 39, 103], [45, 116, 56, 125], [67, 116, 73, 103]], null, 2);
     g.setLineDash([2.6, 2.4]); g.strokeStyle = C.gold; g.lineWidth = 3; g.lineCap = "butt"; g.beginPath(); g.moveTo(33, 106); g.quadraticCurveTo(24, 116, 21, 130); g.stroke(); g.setLineDash([]); // цепочка
     rr(46, 86, 19, 24, 8); paint(C.skin, 2.3); g.fillStyle = C.skin; g.fillRect(47.3, 98, 16.4, 13); g.fillStyle = C.skin2; ell(55.5, 96, 8, 4.4); g.fill();
-    // волосы сзади
-    const B = [[31, 58, 9], [29.5, 69, 7.5], [33, 79, 6.5], [32, 46, 10], [39, 35, 11], [50, 28, 11], [63, 27, 11], [74, 34, 10.5], [80, 45, 9.5], [82, 57, 8.5], [83, 68, 7.5], [79, 78, 6]];
-    g.fillStyle = C.line; B.forEach(([a, b, c]) => { ell(a, b, c + 2.4, c + 2.4); g.fill(); }); g.fillStyle = C.hair; B.forEach(([a, b, c]) => { ell(a, b, c, c); g.fill(); }); g.fillRect(34, 35, 44, 44);
-    g.strokeStyle = C.line; g.lineWidth = 3; g.lineCap = "round"; [[27, 50, 20, 46], [35, 27, 31, 20], [56, 17, 60, 11], [84, 37, 90, 32], [27, 84, 22, 88], [84, 83, 89, 86]].forEach(([a, b, c, e]) => { g.beginPath(); g.moveTo(a + (56 - a) * .12, b + (60 - b) * .12); g.quadraticCurveTo(a, b - 2, c, e); g.stroke(); });
+    // каре: задняя часть
+    path([[27, 93], [20, 84, 23, 62], [24, 20, 58, 19], [91, 20, 90, 62], [93, 84, 87, 93], [80, 98, 72, 94], [56, 88, 42, 94], [34, 98, 27, 93]], C.hair, 2.6);
     // лицо
     path([[32, 56], [32, 34, 56, 34], [80, 34, 80, 56], [81, 74, 72, 85], [64, 94, 56, 94.5], [48, 94, 40, 85], [31, 74, 32, 56]], C.skin, 2.2);
-    [[31, 68], [81, 68]].forEach(([a, b]) => { ell(a, b, 4.4, 6); paint(C.skin, 2); ell(a, b + 8.4, 2.3, 2.3); paint(C.gold, 1.4); });
     g.fillStyle = "rgba(240,120,110,.4)"; ell(40.5, 77, 5.2, 3.2); g.fill(); ell(71.5, 77, 5.2, 3.2); g.fill();
     path([[56, 70], [58.6, 74, 55, 74.6]], null, 1.5);
     if (end && now > end + .6) { g.beginPath(); g.moveTo(47.5, 80); g.quadraticCurveTo(56, 83, 64.5, 80); g.quadraticCurveTo(62, 90, 56, 90); g.quadraticCurveTo(50, 90, 47.5, 80); paint("#c93b45", 1.8); } else path([[48, 81], [56, 87.5, 64, 81]], null, 2);
     path([[38.5, 65], [44, 58.5, 49.5, 65]], null, 2.4); path([[62.5, 65], [68, 58.5, 73.5, 65]], null, 2.4); // глаза-улыбка под очками
-    // чёлка-кудри
-    const F = [[34, 47, 8], [40, 39, 9.5], [51, 35, 10], [63, 36, 10], [73, 41, 9], [79, 50, 7], [30, 57, 6], [82.5, 60, 5.5]];
-    g.fillStyle = C.line; F.forEach(([a, b, c]) => { ell(a, b + 1.3, c, c); g.fill(); }); g.fillStyle = C.hair; F.forEach(([a, b, c]) => { ell(a, b, c, c); g.fill(); });
-    g.lineCap = "round"; g.strokeStyle = C.hair2; g.lineWidth = 2; [[42, 31, 7, 3.4, 5.2], [57, 25, 8, 3.7, 5.4], [73, 33, 7, 4.2, 6], [31, 51, 6, 2.8, 4.4], [47, 39, 6, 3.5, 5.3], [65, 38, 6, 3.9, 5.7], [81, 54, 6, 5, 6.6], [30, 71, 4.5, 2.6, 4.2], [82, 71, 4.5, 5.2, 7]].forEach(([a, b, c, e, f]) => { g.beginPath(); g.arc(a, b, c, e, f); g.stroke(); });
+    // каре: пряди спереди, пробор сбоку
+    path([[65, 25], [58, 45, 38, 50], [36, 62, 39, 78], [41, 90, 35, 95.5], [28, 97, 26, 92], [20, 84, 23, 61], [25, 22, 65, 21.5]], C.hair, 2.2);
+    path([[64, 24], [70, 42, 77, 50], [80, 62, 76, 78], [74, 90, 79, 95.5], [86, 97, 88, 92], [93, 84, 90, 61], [88, 24, 64, 21.5]], C.hair, 2.2);
+    g.lineCap = "round"; g.strokeStyle = C.hair2; g.lineWidth = 2; [[54, 27, 34, 31, 30, 52], [44, 39, 33, 47, 31.5, 66], [29, 72, 28.5, 80, 31, 88], [73, 29, 83, 37, 84.5, 55], [84.5, 66, 86, 78, 82.5, 88]].forEach(([a, b, c, e, h, m]) => { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, e, h, m); g.stroke(); });
     // очки: в конце поднимаются на волосы
     const gy = 63 - win * 26; [[44, 0], [68, 1]].forEach(([a]) => { rr(a - 10.5, gy - 7.5, 21, 15.5, 7); paint("#3b2430", 2.2); g.fillStyle = "#7d4a52"; rr(a - 8, gy + 1.5, 16, 4.6, 2.3); g.fill(); g.fillStyle = "#fff"; g.fillRect(a - 6.5, gy - 4.8, 5, 2); g.fillRect(a - 7.5, gy - 2.4, 2, 2); });
     g.strokeStyle = C.line; g.lineWidth = 2.4; g.beginPath(); g.moveTo(53.5, gy - 2); g.quadraticCurveTo(56, gy - 4, 58.5, gy - 2); g.stroke();
