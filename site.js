@@ -6,5 +6,6 @@ window.SITE = {
     { key: "work", label: "Design works", href: "index.html#work" },
     { key: "arts", label: "Arts and Crafts", href: "arts.html#work" },
   ],
+  email: "dymmasha1990@gmail.com",   // сюда приходят сообщения из строки в шапке
   updated: "Updated 29.12.2026",
 };

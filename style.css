@@ -47,6 +47,22 @@ img { display: block; max-width: 100%; }
   margin-right: var(--wordmark-w);
 }
 .util { display: flex; gap: 26px; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+/* строка сообщения справа вверху */
+.note { position: relative; margin-left: auto; flex: 0 1 320px; min-width: 200px; height: 24px; z-index: 6; font-size: 12px; }
+.note-line { display: flex; align-items: baseline; border-bottom: 1px solid var(--ink); }
+.note input { flex: 1; min-width: 0; width: 100%; border: 0; border-radius: 0; background: none; outline: none; padding: 0 0 5px; font-family: var(--serif); font-size: 13px; line-height: 1.35; color: var(--ink); }
+.note input::placeholder { color: var(--muted); opacity: 1; }
+.note-line:focus-within { box-shadow: 0 1px 0 var(--ink); }
+.note button { border: 0; background: none; padding: 0 0 5px 12px; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; color: var(--ink); cursor: pointer; opacity: .35; }
+.note.open button { opacity: 1; }
+.note button:hover, .note button:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+/* второе поле и статус лежат поверх и не двигают страницу */
+.note-more { display: none; padding-top: 7px; border-bottom: 1px solid rgba(0,0,0,.25); background: var(--bg); }
+.note.open .note-more { display: block; }
+.note-status { color: var(--muted); padding-top: 6px; }
+.note-status:empty { display: none; }
+.note-status a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.note .note-trap { position: absolute; left: -9999px; width: 1px; height: 1px; }
 .intro { max-width: 420px; color: var(--muted); font-size: 12px; }
 
 main, .foot { margin-right: var(--wordmark-w); }
@@ -202,6 +218,9 @@ main, .foot { margin-right: var(--wordmark-w); }
   /* верхняя строка как у JW Anderson: бургер слева, ссылки справа */
   .top { flex-direction: row; align-items: center; justify-content: flex-start; padding: 14px var(--pad) 6px; gap: 0; }
   .intro { display: none; }
+  .top { flex-wrap: wrap; }
+  .note { flex: 1 0 100%; height: auto; margin: 16px 0 4px; }
+  .note input { font-size: 16px; } /* иначе iPhone приближает страницу */
   .util { gap: 16px; font-size: 11px; }
 
   /* имя — горизонтально во всю ширину */

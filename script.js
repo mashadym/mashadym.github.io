@@ -69,6 +69,45 @@
     if (a.dataset.page === PAGE) a.classList.add("active");
   });
 
+  // Строка сообщения справа вверху: письмо уходит на S.email через formsubmit.co
+  const topBar = document.querySelector(".top");
+  if (topBar && S.email) {
+    const f = document.createElement("form");
+    f.className = "note";
+    f.innerHTML =
+      '<div class="note-line"><input name="message" type="text" placeholder="Write me something…" aria-label="Your message" maxlength="2000" autocomplete="off" required><button type="submit">Send</button></div>' +
+      '<div class="note-more"><input name="email" type="email" placeholder="Your e-mail, if you want a reply" aria-label="Your e-mail (optional)" autocomplete="email"></div>' +
+      '<input class="note-trap" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="note-status" role="status"></p>';
+    const msg = f.elements.message, mail = f.elements.email, btn = f.querySelector("button"), st = f.querySelector(".note-status");
+    const state = () => f.classList.toggle("open", !!msg.value.trim());
+    msg.addEventListener("input", () => { st.textContent = ""; state(); });
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = msg.value.trim();
+      if (!text || btn.disabled) return;
+      btn.disabled = true; st.textContent = "Sending…";
+      const data = { message: text, page: location.href, _subject: "Message from your portfolio", _template: "box", _honey: f.elements._honey.value };
+      if (mail.value.trim()) data.email = mail.value.trim();
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + S.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        const out = await res.json();
+        if (!res.ok || String(out.success) !== "true") throw new Error(out.message || "failed");
+        f.reset(); state(); st.textContent = "Thank you, it’s sent.";
+      } catch (err) {
+        // текст не теряем: предлагаем отправить обычным письмом
+        console.warn("note:", err.message);
+        st.textContent = "It didn’t go through. ";
+        const a = document.createElement("a");
+        a.href = "mailto:" + S.email + "?body=" + encodeURIComponent(text);
+        a.textContent = "Send by e-mail";
+        st.appendChild(a);
+      }
+      btn.disabled = false;
+    });
+    topBar.appendChild(f);
+  }
+
   // Разделы; у текущего — число работ
   const sec = $("sections");
   (S.sections || []).forEach((s) => {
