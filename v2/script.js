@@ -18,10 +18,10 @@
   }
 
   // карточки
-  const wide = { lume: 1, shu: 1 }, tile = { "custom-t-shirt": 1, "lazy-puzzle-forced-fun-community": 1 };
+  const tile = { "custom-t-shirt": 1, "lazy-puzzle-forced-fun-community": 1 };
   const box = { identity: $("#gridIdentity"), type: $("#gridType"), books: $("#gridBooks"), arts: $("#gridArts") };
   ALL.forEach((p) => {
-    const a = el("a", "card" + (wide[p.id] ? " w" : "") + (tile[p.id] ? " on-tile" : "")); a.href = "#/" + p.id;
+    const a = el("a", "card" + (tile[p.id] ? " on-tile" : "")); a.href = "#/" + p.id;
     const s = el("span", "shot"); s.append(media(p.images[0], p.title)); const c = el("span", "cap"); c.append(el("span", "", p.title), el("span", "meta", p.group === "books" ? p.meta : p.tag + ", " + p.meta)); a.append(s, c); box[p.group].append(a);
   });
   $$("[data-count]").forEach((e) => (e.textContent = ALL.filter((p) => p.group === e.dataset.count).length));
@@ -32,10 +32,10 @@
   const slides = top.map((p, i) => { const s = el("a", "slide"); s.href = "#/" + p.id; s.tabIndex = -1; s.setAttribute("aria-label", p.title); s.append(media(p.images[0], p.title, i < 2)); stage.append(s); const b = el("button", "", i + 1); b.type = "button"; b.setAttribute("aria-label", p.title); b.onclick = () => go(i); nums.append(b); return s; });
   stage.append(barEl);
   let cur = -1, prog = 0, prev = 0, hold = false;
-  function go(i) { cur = (i + top.length) % top.length; prog = 0; slides.forEach((s, j) => s.classList.toggle("on", j === cur)); [...nums.children].forEach((b, j) => { b.classList.toggle("on", j === cur); b.style.setProperty("--p", calm ? 100 : 0); if (j === cur) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); name.textContent = top[cur].title; title.href = "#/" + top[cur].id; }
+  function go(i) { cur = (i + top.length) % top.length; prog = 0; slides.forEach((s, j) => s.classList.toggle("on", j === cur)); [...nums.children].forEach((b, j) => { b.classList.toggle("on", j === cur); b.style.setProperty("--go", calm ? 100 : 0); if (j === cur) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); name.textContent = top[cur].title; title.href = "#/" + top[cur].id; }
   go(0);
   stage.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold = true; }); stage.addEventListener("pointerleave", () => (hold = false));
-  if (!calm) requestAnimationFrame(function tick(t) { const d = Math.min(100, t - prev); prev = t; if (!hold && !document.hidden && !dlg.open) { prog += d / 5200 * 100; if (prog >= 100) go(cur + 1); else nums.children[cur].style.setProperty("--p", prog); } requestAnimationFrame(tick); });
+  if (!calm) requestAnimationFrame(function tick(t) { const d = Math.min(100, t - prev); prev = t; if (!hold && !document.hidden && !dlg.open) { prog += d / 5200 * 100; if (prog >= 100) go(cur + 1); else nums.children[cur].style.setProperty("--go", prog); } requestAnimationFrame(tick); });
 
   // пилюля раздела
   const dock = $("#dock"), secs = $$("[data-name]"), links = secs.map((s) => { const a = el("a", "pill", s.dataset.name); a.href = "#" + s.id; dock.append(a); return a; });
@@ -48,9 +48,6 @@
   }
   more.onclick = () => { full = true; draw(); links[0].focus({ preventScroll: true }); };
   let y0 = 0; addEventListener("scroll", () => { if (full && Math.abs(scrollY - y0) > 60) full = false; if (!full) y0 = scrollY; draw(); }, { passive: true }); addEventListener("resize", draw); draw();
-
-  // овощ в шапке
-  const veg = ["🥒", "🍅", "🥕", "🌽", "🍆", "🧅", "🥬"]; let v = 0; $("#veg").onclick = (e) => (e.currentTarget.textContent = veg[++v % veg.length]);
 
   // Engine11 вживую
   const tt = $("#tt"), ts = $("#ts"), words = ["Type me", "Bicycle", "Gear 11", "Ride on", "Metal", "La Strada"]; let w = 0;
