@@ -16,7 +16,7 @@ const SAMPLES = {};
   /* ---------- разметка ---------- */
   box.innerHTML = '<button class="mc-skip" type="button">Skip</button><div class="mc" role="group" aria-label="DYM-11, a small sound machine">' +
     '<div class="mc-name"><b>DYM-11</b><span>Sound machine<br>of Masha Dym</span></div>' +
-    '<div class="mc-screen"><canvas class="mc-wave" aria-hidden="true"></canvas><b class="mc-pos">01.01</b><span class="mc-say" role="status">Press any pink button</span><i class="mc-bpm"></i><i class="mc-mode"></i></div>' +
+    '<div class="mc-screen"><canvas class="mc-wave" aria-hidden="true"></canvas><b class="mc-pos">01.01</b><span class="mc-say" role="status">Press any button</span><i class="mc-bpm"></i><i class="mc-mode"></i></div>' +
     '<canvas class="mc-grill" aria-hidden="true"></canvas>' +
     '<div class="mc-knobs"></div><div class="mc-mid"><div class="mc-pads"></div><div class="mc-steps" role="group" aria-label="Steps"></div></div>' +
     '<div class="mc-side"><button data-a="play" class="k hot" type="button"><span>Play</span></button><button data-a="rec" class="k" type="button"><span>Rec</span></button><button data-a="mic" class="k" type="button"><span>Your voice</span></button><button data-a="mix" class="k pale" type="button"><span>Shuffle</span></button><button data-a="clear" class="k pale" type="button"><span>Clear</span></button><button data-a="open" class="k open" type="button"><span>Open portfolio</span></button></div></div>';
@@ -134,8 +134,8 @@ const SAMPLES = {};
     raf = requestAnimationFrame(draw);
     if (on) { while (queue.length && queue[0][1] <= ac.currentTime) { shown = queue.shift()[0]; pos.textContent = "0" + (Math.floor(shown / 4) + 1) + ".0" + (shown % 4 + 1); PADS.forEach((p) => p.steps[shown] && flash(p)); paint(); } }
     if (an && !wd) { wd = new Uint8Array(an.fftSize); fd = new Uint8Array(an.frequencyBinCount); } if (an) { an.getByteTimeDomainData(wd); an.getByteFrequencyData(fd); }
-    { const [g, w, h, q] = fit(wave); g.clearRect(0, 0, w, h); const n = Math.floor(w / (7 * q)); g.fillStyle = "#d9ec5a"; for (let i = 0; i < n; i++) { let v = 0; if (wd) { const k = Math.floor(wd.length / n); for (let j = 0; j < k; j++) v = Math.max(v, Math.abs(wd[i * k + j] - 128) / 128); } const y = Math.max(2 * q, v * h * .92); g.globalAlpha = v > .02 ? 1 : .35; g.fillRect(i * 7 * q, (h - y) / 2, 4 * q, y); } g.globalAlpha = 1; }
-    { const [g, w, h, q] = fit(grill); g.clearRect(0, 0, w, h); const s = Math.max(9 * q, w / 17), nx = Math.floor(w / s), ny = Math.floor(h / s), ox = (w - (nx - 1) * s) / 2, oy = (h - (ny - 1) * s) / 2, mx = Math.hypot(nx, ny) / 2; g.fillStyle = "#2b1e35"; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const r = Math.hypot(i - (nx - 1) / 2, j - (ny - 1) / 2) / mx, v = fd ? fd[2 + Math.floor(r * 70)] / 255 : 0; g.beginPath(); g.arc(ox + i * s, oy + j * s, s * (.17 + v * .27), 0, 7); g.fill(); } }
+    { const [g, w, h, q] = fit(wave); g.clearRect(0, 0, w, h); const n = Math.floor(w / (7 * q)); g.fillStyle = "#ff4a1c"; for (let i = 0; i < n; i++) { let v = 0; if (wd) { const k = Math.floor(wd.length / n); for (let j = 0; j < k; j++) v = Math.max(v, Math.abs(wd[i * k + j] - 128) / 128); } const y = Math.max(2 * q, v * h * .92); g.globalAlpha = v > .02 ? 1 : .35; g.fillRect(i * 7 * q, (h - y) / 2, 4 * q, y); } g.globalAlpha = 1; }
+    { const [g, w, h, q] = fit(grill); g.clearRect(0, 0, w, h); const s = Math.max(9 * q, w / 17), nx = Math.floor(w / s), ny = Math.floor(h / s), ox = (w - (nx - 1) * s) / 2, oy = (h - (ny - 1) * s) / 2, mx = Math.hypot(nx, ny) / 2; g.fillStyle = "#1f2022"; for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const r = Math.hypot(i - (nx - 1) / 2, j - (ny - 1) / 2) / mx, v = fd ? fd[2 + Math.floor(r * 70)] / 255 : 0; g.beginPath(); g.arc(ox + i * s, oy + j * s, s * (.17 + v * .27), 0, 7); g.fill(); } }
   }
 
   /* ---------- вход и выход ---------- */
