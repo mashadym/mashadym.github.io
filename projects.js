@@ -67,11 +67,6 @@ window.PROJECTS = [
         "h": 1363
       },
       {
-        "src": "media/shu-profile.jpg",
-        "w": 2400,
-        "h": 1514
-      },
-      {
         "src": "media/shu-5.jpg",
         "w": 1800,
         "h": 1135
