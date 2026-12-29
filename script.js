@@ -60,9 +60,9 @@
   const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 
   // Тексты
-  set("intro", (S.intro || "").replace(/\. (Ex|Work with) /g, ".\n$1 "));
+  set("intro", (S.intro || "").replace(/\. (Worked with) /g, ".\n$1 "));
   set("wordmark", S.name || "");
-  set("statement", (S.intro || "").replace(/\. (Ex|Work with) /g, ".\n$1 "));  // «Ex» и «Work with» — с новой строки
+  set("statement", (S.intro || "").replace(/\. (Worked with) /g, ".\n$1 "));  // «Worked with» — с новой строки
 
   // Активный пункт в верхнем меню
   document.querySelectorAll(".util a").forEach((a) => {
