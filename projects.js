@@ -172,15 +172,15 @@ window.PROJECTS = [
         "h": 720
       },
       {
+        "src": "media/font-engine11-1.jpg",
+        "w": 1800,
+        "h": 1138
+      },
+      {
         "video": "media/font-engine11-logo.mp4",
         "poster": "media/font-engine11-logo.jpg",
         "w": 2560,
         "h": 1618
-      },
-      {
-        "src": "media/font-engine11-1.jpg",
-        "w": 1800,
-        "h": 1138
       },
       {
         "src": "media/font-engine11-2.jpg",

@@ -120,7 +120,7 @@ main, .foot { margin-right: var(--wordmark-w); }
 }
 .card .img img, .card .img video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease, opacity .5s ease; opacity: 0; }
 .img.loaded img, .img.loaded video, .is-video video { opacity: 1; }
-.viewer-img video { display: block; width: 100%; height: auto; }
+.viewer-img video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .card:hover .img img, .card:hover .img video { transform: scale(1.03); }
 .card .cap { padding-top: 6px; font-size: 11px; }
 .card .cap h3 { font-weight: 400; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -172,9 +172,11 @@ main, .foot { margin-right: var(--wordmark-w); }
 }
 .viewer::backdrop { background: rgba(255,255,255,.75); }
 .viewer figure { display: grid; grid-template-columns: 1.4fr 1fr; }
-.viewer-img { background: #111; height: 82vh; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.viewer-img { background: #fff; height: 82vh; overflow-y: auto; display: flex; flex-direction: column; gap: 0; }
 .viewer-img .img { position: relative; flex: none; }
-.viewer-img img { width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .4s; }
+/* слайды встык, без просвета на дробных пикселях */
+.viewer-img .img + .img { margin-top: -1px; }
+.viewer-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
 .viewer figcaption { padding: 50px 22px 22px; }
 .viewer h3 { font-weight: 400; font-size: 24px; margin-bottom: 6px; }
 .viewer .meta { font-style: italic; color: rgba(0,0,0,.6); margin-bottom: 16px; }
