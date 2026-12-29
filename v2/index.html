@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Masha Dym</title>
+  <meta name="description" content="Masha Dym — graphic designer. Visual identities, type, books and objects.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🥒</text></svg>">
+  <link rel="preload" href="fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="head" id="top">
+    <nav class="menu" aria-label="Main">
+      <a href="#identity">Identities <sup class="n" data-count="identity"></sup></a>
+      <a href="#type">Typefaces <sup class="n" data-count="type"></sup></a>
+      <a href="#books">Books <sup class="n" data-count="books"></sup></a>
+      <a href="#arts">Arts and Crafts <sup class="n" data-count="arts"></sup></a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="logo"><a href="#top">MASHA DYM</a> <button type="button" id="veg" aria-label="Change the vegetable">🥒</button></p>
+    <div class="tools">
+      <a class="pill s" href="https://t.me/masha_dym" target="_blank" rel="noopener">Telegram</a>
+      <a class="pill s" href="https://instagram.com/masha_dym" target="_blank" rel="noopener">Instagram</a>
+      <a class="pill s dark" href="mailto:dymmasha1990@gmail.com">Mail (1)</a>
+    </div>
+  </header>
+
+  <!-- Липкая пилюля: показывает раздел, по «•••» раскрывает все -->
+  <nav class="dock" id="dock" aria-label="Sections"></nav>
+
+  <main>
+    <section class="hero" id="selected" data-name="Selected" aria-roledescription="carousel" aria-label="Selected cases">
+      <div class="stage" id="stage"></div>
+    </section>
+
+    <section class="sec lilac" id="hi" data-name="Hi">
+      <h2 class="big">Visual identities, type &amp; paper things</h2>
+      <p class="lead">I’m a designer working with visual identities.<br><br>Worked with Shuka&nbsp;Bureau, ONY, Embacy, Forced&nbsp;Fun&nbsp;Community, Hedonism&nbsp;Cycling, Adept&nbsp;Works.</p>
+      <p class="act"><a class="btn" href="#about">More about me</a></p>
+    </section>
+
+    <section class="sec" id="identity" data-name="Identities">
+      <h2>Identities, packaging &amp; social</h2>
+      <div class="cards" id="gridIdentity"></div>
+    </section>
+
+    <section class="sec black" id="type" data-name="Typefaces">
+      <h2>Typefaces inspired by bicycle parts</h2>
+      <div class="tester">
+        <div class="tester-text" id="tt" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Type here to try Engine11">Type me</div>
+        <div class="tester-bar">
+          <span class="pill">Engine11</span>
+          <label class="range"><span>Size</span><input type="range" id="ts" min="40" max="320" value="190" aria-label="Font size"></label>
+          <button class="pill" type="button" id="tn">Another word</button>
+        </div>
+      </div>
+      <div class="cards two" id="gridType"></div>
+    </section>
+
+    <section class="sec lime" id="books" data-name="Books">
+      <h2 class="big">Books about glass, bikes and video</h2>
+      <div class="cards" id="gridBooks"></div>
+    </section>
+
+    <section class="sec" id="arts" data-name="Arts and Crafts">
+      <h2>Arts and Crafts</h2>
+      <div class="cards" id="gridArts"></div>
+    </section>
+
+    <section class="sec sky" id="about" data-name="About">
+      <h2>About</h2>
+      <div class="cv">
+        <h3>Education</h3>
+        <div><p>HSE — Graphic Design <span class="pill s">2023–2027</span></p><p class="sm">Studying Graphic Design at the Higher School of Economics, with a focus on visual languages, identity systems, and how design can work across digital and physical media.</p></div>
+        <h3>Work</h3>
+        <div>
+          <p><a href="https://ony.ru" target="_blank" rel="noopener">ONY</a>, brand designer <span class="pill s">2025–2026</span></p>
+          <p class="sm">A branding studio. I worked on visual identities for different types of clients.</p>
+          <p><a href="https://shuka.design" target="_blank" rel="noopener">Shuka Bureau</a></p>
+          <p class="sm">A brand transformation bureau founded in 2003, with teams in Berlin, Dubai and Sydney. Strategy, graphic, digital and motion design.</p>
+          <p><a href="http://www.adept.works/" target="_blank" rel="noopener">Adept Works</a></p>
+          <p class="sm">A multidisciplinary design studio: brand identity, creative direction, and retail and interior design for design-driven brands, shops and cafés.</p>
+          <p><a href="https://embacy.io" target="_blank" rel="noopener">Embacy</a></p>
+          <p class="sm">A design agency founded in 2018 that makes brand identities and websites for global tech companies and digital products.</p>
+          <p><a href="https://hedonismcycling.com/" target="_blank" rel="noopener">Hedonism Cycling Club</a>, designer</p>
+          <p class="sm">A cycling community brand. I develop the visual communication between the brand and its audience: social media content, merchandise design and the overall visual identity.</p>
+        </div>
+        <h3>Software</h3>
+        <div><p class="tags"><span class="pill">Adobe</span> <span class="pill">Figma</span> <span class="pill">FontLab</span> <span class="pill">Blender</span> <span class="pill">Krea</span> <span class="pill">Midjourney</span> <span class="pill">Nano Banana</span></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact" data-name="Contact">
+    <h2 class="big">Letters, briefs and nice ideas welcome</h2>
+    <p class="act"><a class="btn" href="mailto:dymmasha1990@gmail.com">dymmasha1990@gmail.com</a></p>
+    <div class="foot-row">
+      <span>© 2026 Masha Dym. All rights reserved.</span>
+      <span class="tools"><a class="pill s" href="https://t.me/masha_dym" target="_blank" rel="noopener">Telegram</a> <a class="pill s" href="https://instagram.com/masha_dym" target="_blank" rel="noopener">Instagram</a> <a class="pill s" href="#top">Back to top ↑</a></span>
+    </div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog class="case" id="case" aria-labelledby="caseTitle">
+    <div class="case-dock"><span class="pill m dark" id="caseName"></span><button class="pill m" type="button" id="casePrev" aria-label="Previous case">←</button><button class="pill m" type="button" id="caseNext" aria-label="Next case">→</button><button class="pill m" type="button" id="caseClose">Close</button></div>
+    <h2 class="big" id="caseTitle"></h2>
+    <div class="case-info"><p class="lead" id="caseText"></p><p class="tags" id="caseTags"></p></div>
+    <div class="case-pics" id="casePics"></div>
+    <p class="act"><button class="btn" type="button" id="caseMore"></button></p>
+  </dialog>
+
+  <script src="projects.js?v=1"></script>
+  <script src="arts.js?v=1"></script>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
