@@ -56,7 +56,7 @@ window.PROJECTS = [
         "h": 1514
       },
       {
-        "src": "media/shu-gift-card.jpg",
+        "src": "media/shu-gift-card-2.jpg",
         "w": 2400,
         "h": 1363
       },
