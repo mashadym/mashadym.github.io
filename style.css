@@ -179,6 +179,9 @@ main, .foot { margin-right: var(--wordmark-w); }
 .viewer-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s; }
 .viewer figcaption { padding: 50px 22px 22px; }
 .viewer h3 { font-weight: 400; font-size: 24px; margin-bottom: 6px; }
+.viewer .credits { display: grid; grid-template-columns: max-content 1fr; gap: 3px 18px; margin: 28px 0 0; font-size: 13px; line-height: 1.35; }
+.viewer .credits dt { color: rgba(0,0,0,.55); font-style: italic; }
+.viewer .credits dd { margin: 0; }
 .viewer .meta { font-style: italic; color: rgba(0,0,0,.6); margin-bottom: 16px; }
 .close { position: absolute; top: 14px; right: 16px; background: none; border: 0; cursor: pointer; font-family: var(--sans); font-size: 12px; text-transform: uppercase; }
 

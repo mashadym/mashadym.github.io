@@ -33,6 +33,12 @@ window.PROJECTS = [
     "tag": "Social",
     "meta": "with Adept.works",
     "text": "SHU is a brand of concise functional clothing and household items. (social media posts and stories, gift card)",
+    "credits": [
+      ["Client", "SHU"],
+      ["Studio", "Adept.works"],
+      ["Design", "Maria Dym"],
+      ["Photos", "Courtesy of SHU"]
+    ],
     "images": [
       {
         "src": "media/shu-4.jpg",

@@ -125,6 +125,17 @@
     $("viewerTitle").textContent = p.title;
     $("viewerMeta").textContent = [p.tag, p.meta].filter(Boolean).join(" · ");
     $("viewerText").textContent = p.text || "";
+    // Титры в конце описания: "credits": [["Design", "Maria Dym"], ...]
+    const old = viewer.querySelector(".credits"); if (old) old.remove();
+    if (p.credits && p.credits.length) {
+      const dl = document.createElement("dl");
+      dl.className = "credits";
+      p.credits.forEach(([k, v]) => {
+        const dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = k; dd.textContent = v; dl.append(dt, dd);
+      });
+      $("viewerText").after(dl);
+    }
     if (viewer.showModal) viewer.showModal();
     // открываем с самого начала, чтобы первая картинка была видна целиком
     holder.scrollTop = 0;
