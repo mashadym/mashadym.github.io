@@ -222,7 +222,7 @@ main, .foot { margin-right: var(--wordmark-w); }
   .util { position: sticky; top: 0; z-index: 20; order: 1; gap: 22px; height: 50px; align-items: center; padding: 0 var(--pad); background: var(--bg); font-size: 13px; }
   .util a { padding: 8px 0; }
   .note { display: none; } /* строка сообщения — только на компьютере */
-  .intro { order: 3; max-width: none; padding: 50px var(--pad) 0; font-size: 19px; line-height: 1.3; color: var(--ink); white-space: pre-line; }
+  .intro { order: 3; max-width: none; padding: 10px var(--pad) 0; font-size: 14px; line-height: 1.35; color: var(--ink); white-space: pre-line; }
   [data-page="about"] .intro, [data-page="contact"] .intro { display: none; }
   .statement { display: none; } /* этот текст уже стоит сверху */
 
