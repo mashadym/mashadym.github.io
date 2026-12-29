@@ -67,15 +67,15 @@ window.PROJECTS = [
         "h": 1363
       },
       {
-        "src": "media/shu-5.jpg",
-        "w": 1800,
-        "h": 1135
-      },
-      {
         "video": "media/shu-mail.mp4",
         "poster": "media/shu-mail.jpg",
         "w": 1920,
         "h": 1210
+      },
+      {
+        "src": "media/shu-5.jpg",
+        "w": 1800,
+        "h": 1135
       }
     ]
   },
