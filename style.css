@@ -10,7 +10,7 @@
   --serif: "Journal Site", "Libre Caslon Text", Georgia, serif;
   --display: "Journal Site", "Libre Caslon Text", Georgia, serif;
   --sans: "Inter", Helvetica, Arial, sans-serif;
-  --wordmark-w: 150px;          /* ширина колонки с вертикальным именем */
+  --wordmark-w: 0px;            /* имени справа больше нет, работы на всю ширину */
   --pad: 14px;
 }
 
