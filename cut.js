@@ -26,7 +26,7 @@
     const au = side ? Math.min(col / 116, (vh - 170) / 150) : Math.min(1.42, vw / 270);
     ak = au / px; ax = side ? Math.max(6, (ox * px - col) * .5) / px : -8 * ak; ay = cv.height - 140 * ak;
     const st = hud.style; st.cssText = "";
-    if (side) { st.left = ax * px + 10 + "px"; st.width = col - 20 + "px"; st.bottom = 136 * au + "px"; }
+    if (side) { st.left = ax * px + 10 + "px"; st.width = col - 20 + "px"; st.bottom = 128 * au + "px"; }
     else { st.left = 112 * au + "px"; st.right = "12px"; st.bottom = 62 * au + "px"; }
     hud.classList.toggle("side", side);
   }
@@ -121,42 +121,70 @@
     rr(x - 14, y - 71, 29, 5, 2.5); paint(C.gold, 1.8);
   }
 
-  // Маша: тёмное каре, очки, лоскутное платье, фиолетовая сумка на цепочке
+  // Маша-чиби: большая голова, тёмное каре, очки на волосах, лоскутное платье, фиолетовая сумка
+  function spark(x, y, r, c) { g.beginPath(); for (let q = 0; q < 8; q++) { const a = q * Math.PI / 4, m = q & 1 ? r * .26 : r; g.lineTo(x + Math.sin(a) * m, y - Math.cos(a) * m); } g.closePath(); g.lineJoin = "round"; g.lineWidth = r * .42; g.strokeStyle = c; g.stroke(); g.fillStyle = "#fff"; g.fill(); }
+  function limb(x1, y1, cx, cy, x2, y2, a, thumb) { // ручка с варежкой
+    g.lineCap = "round"; g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(cx, cy, x2, y2); g.lineWidth = 11.4; g.strokeStyle = C.line; g.stroke();
+    g.save(); g.translate(x2, y2); g.rotate(a);
+    const hand = () => { g.beginPath(); g.ellipse(0, -8, 7.6, 9, 0, 0, 7); g.ellipse(thumb * 7.4, -5.5, 2.9, 5, thumb * .55, 0, 7); };
+    hand(); g.lineWidth = 4.4; g.stroke(); g.restore();
+    g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(cx, cy, x2, y2); g.lineWidth = 7.2; g.strokeStyle = C.skin; g.stroke();
+    g.save(); g.translate(x2, y2); g.rotate(a); hand(); g.fillStyle = C.skin; g.fill(); g.fillStyle = "rgba(241,160,135,.4)"; ell(-1, -9.6, 4, 4.6); g.fill(); rr(-5.4, .4, 10.8, 3.4, 1.7); paint(C.gold, 1.5); g.restore();
+  }
+  function heart(x, y, r) { g.beginPath(); g.moveTo(x, y + r); g.bezierCurveTo(x - r * 1.7, y - r * .1, x - r * .9, y - r * 1.25, x, y - r * .42); g.bezierCurveTo(x + r * .9, y - r * 1.25, x + r * 1.7, y - r * .1, x, y + r); g.closePath(); }
   function masha() {
-    const d = now - last, bob = d < .3 ? Math.sin(d / .3 * Math.PI) * 3 : Math.sin(now * 2) * .8, win = end ? back((now - end - .6) / .45) : 0, joy = end && now > end + .8 ? Math.abs(Math.sin((now - end - .8) * 7)) * 5 : 0;
-    g.save(); g.setTransform(ak, 0, 0, ak, ax, ay + 3 * ak); g.lineJoin = "round";
-    const y = bob - joy; g.translate(0, y);
-    // сумка за плечом
-    path([[8, 118], [10, 102, 26, 103], [40, 104, 42, 124], [44, 150, 40, 160], [20, 164, 2, 160], [2, 134, 8, 118]], "#54307c", 2.4); g.fillStyle = "#8a62b8"; rr(12, 112, 5, 22, 2.5); g.fill();
-    // машет рукой
-    g.save(); g.translate(88, 118); g.rotate(Math.sin(now * (end ? 11 : 4.2)) * (end ? .16 : .09));
-    path([[-9, 12], [2, -4, 8, -26], [13, -30, 19, -25], [17, 2, 6, 22]], C.skin, 2.3);
-    path([[7, -25], [1, -31, 3, -38], [-1, -44, 4, -47], [8, -49, 10, -43], [11, -56, 15.5, -55], [20, -54, 19, -45], [22, -55, 26.5, -52], [30, -49, 26.5, -41], [31, -46, 34, -42], [36, -36, 28, -30], [25, -23, 19, -23]], C.skin, 2.3);
-    g.fillStyle = C.skin; g.fillRect(9.4, -30, 8.6, 8); path([[10, -43], [10, -39, 11.4, -36]], null, 1.6); path([[19, -45], [18, -40, 18.6, -36.5]], null, 1.6); g.fillStyle = C.gold; g.save(); g.rotate(.18); rr(3, -20, 13, 4, 2); paint(C.gold, 1.7); g.restore();
-    g.restore();
-    // плечи, шея
-    path([[14, 164], [12, 118, 26, 109], [38, 103, 43, 101], [55, 106, 68, 101], [76, 104, 87, 110], [98, 118, 97, 164]], C.skin, 2.4);
-    path([[24, 164], [25, 126, 31, 107], [35, 104, 39, 103], [45, 116, 56, 125], [67, 116, 73, 103], [77, 104, 81, 107], [87, 126, 87, 164]], "#dff0ec", 2.3); // платье
-    g.save(); g.clip(); g.fillStyle = "#2b335f"; g.fillRect(20, 100, 11.5, 70); g.fillRect(80.5, 100, 11, 70); g.beginPath(); g.moveTo(30, 146); g.lineTo(56, 131); g.lineTo(82, 146); g.lineTo(82, 170); g.lineTo(30, 170); g.fill();
-    g.fillStyle = "#8d4a5b"; g.beginPath(); g.moveTo(56, 134); g.lineTo(70, 147); g.lineTo(56, 160); g.lineTo(42, 147); g.fill(); g.fillStyle = "#e8433f"; ell(40, 125, 4, 4); g.fill(); g.fillStyle = C.gold; ell(71.5, 127, 3, 3); g.fill(); g.restore();
-    path([[31, 107], [35, 104, 39, 103], [45, 116, 56, 125], [67, 116, 73, 103]], null, 2);
-    g.setLineDash([2.6, 2.4]); g.strokeStyle = C.gold; g.lineWidth = 3; g.lineCap = "butt"; g.beginPath(); g.moveTo(33, 106); g.quadraticCurveTo(24, 116, 21, 130); g.stroke(); g.setLineDash([]); // цепочка
-    rr(46, 86, 19, 24, 8); paint(C.skin, 2.3); g.fillStyle = C.skin; g.fillRect(47.3, 98, 16.4, 13); g.fillStyle = C.skin2; ell(55.5, 96, 8, 4.4); g.fill();
-    // каре: задняя часть
-    path([[27, 93], [20, 84, 23, 62], [24, 20, 58, 19], [91, 20, 90, 62], [93, 84, 87, 93], [80, 98, 72, 94], [56, 88, 42, 94], [34, 98, 27, 93]], C.hair, 2.6);
+    const d = now - last, chop = d < .34, e = end ? now - end - .55 : -1, win = e > 0, drop = win ? back(e / .4) : 0;
+    const sq = chop ? Math.sin(d / .34 * Math.PI) * .045 : Math.sin(now * 2.4) * .008, jump = win ? Math.abs(Math.sin(e * 6.5)) * 6 : 0;
+    g.save(); g.setTransform(ak, 0, 0, ak, ax, ay); g.lineJoin = "round";
+    g.translate(58, 142 - jump); g.scale((1 + sq) * .91, (1 - sq) * .91); g.translate(-55, -142);
+    // сумка
+    path([[20, 118], [21, 107, 32, 108], [43, 109, 43, 122], [44, 136, 38, 140], [27, 143, 17, 139], [16, 128, 20, 118]], "#5d3688", 2.3); g.fillStyle = "#9a72c8"; rr(22.5, 114, 4, 15, 2); g.fill();
+    // руки за телом
+    if (!win) limb(43, 104, 33, 110, 33, 119, Math.PI - .5, -1);
+    // платье
+    path([[43, 95], [38, 120, 34, 146], [55, 150, 76, 146], [72, 120, 67, 95]], "#dff0ec", 2.3);
+    g.save(); g.clip(); g.fillStyle = "#2f3a70"; g.beginPath(); g.moveTo(30, 90); g.lineTo(45.5, 90); g.lineTo(43, 150); g.lineTo(30, 150); g.fill(); g.beginPath(); g.moveTo(80, 90); g.lineTo(64.5, 90); g.lineTo(67, 150); g.lineTo(80, 150); g.fill();
+    g.fillStyle = "#9b4f63"; g.beginPath(); g.moveTo(55, 112); g.lineTo(65, 125); g.lineTo(55, 138); g.lineTo(45, 125); g.fill(); g.fillStyle = C.gold; g.beginPath(); g.moveTo(55, 119); g.lineTo(59.6, 125); g.lineTo(55, 131); g.lineTo(50.4, 125); g.fill();
+    g.fillStyle = "#e8433f"; ell(49.5, 107, 2.4, 2.4); g.fill(); g.fillStyle = "rgba(60,30,90,.16)"; g.fillRect(30, 90, 50, 12); g.restore();
+    g.setLineDash([2.4, 2]); g.strokeStyle = C.gold; g.lineWidth = 2.6; g.lineCap = "butt"; g.beginPath(); g.moveTo(47, 98); g.quadraticCurveTo(39, 106, 33, 113); g.stroke(); g.setLineDash([]);
+    // голова: каре сзади
+    const hr = g.createLinearGradient(20, 12, 70, 98); hr.addColorStop(0, "#6a4a5c"); hr.addColorStop(.4, "#3d2b38"); hr.addColorStop(1, "#281c27");
+    path([[14, 95], [6, 80, 10, 54], [14, 12, 55, 11], [96, 12, 100, 54], [104, 80, 96, 95], [86, 101, 76, 96], [55, 90, 34, 96], [24, 101, 14, 95]], hr, 2.8);
     // лицо
-    path([[32, 56], [32, 34, 56, 34], [80, 34, 80, 56], [81, 74, 72, 85], [64, 94, 56, 94.5], [48, 94, 40, 85], [31, 74, 32, 56]], C.skin, 2.2);
-    g.fillStyle = "rgba(240,120,110,.4)"; ell(40.5, 77, 5.2, 3.2); g.fill(); ell(71.5, 77, 5.2, 3.2); g.fill();
-    path([[56, 70], [58.6, 74, 55, 74.6]], null, 1.5);
-    if (end && now > end + .6) { g.beginPath(); g.moveTo(47.5, 80); g.quadraticCurveTo(56, 83, 64.5, 80); g.quadraticCurveTo(62, 90, 56, 90); g.quadraticCurveTo(50, 90, 47.5, 80); paint("#c93b45", 1.8); } else path([[48, 81], [56, 87.5, 64, 81]], null, 2);
-    path([[38.5, 65], [44, 58.5, 49.5, 65]], null, 2.4); path([[62.5, 65], [68, 58.5, 73.5, 65]], null, 2.4); // глаза-улыбка под очками
+    const sk = g.createRadialGradient(50, 60, 8, 55, 62, 38); sk.addColorStop(0, "#fff3e9"); sk.addColorStop(.65, "#fee6d5"); sk.addColorStop(1, "#f7c9ae");
+    path([[21, 56], [21, 26, 55, 26], [89, 26, 89, 56], [90, 78, 77, 88], [67, 95, 55, 95], [43, 95, 33, 88], [20, 78, 21, 56]], sk, 2.2);
+    g.fillStyle = "rgba(255,120,120,.38)"; ell(30.5, 77, 6, 4); g.fill(); ell(79.5, 77, 6, 4); g.fill();
+    g.fillStyle = "#eaa488"; ell(55, 72, 1.5, 1.1); g.fill();
+    // глаза и рот
+    if (win || chop) { path([[32.5, 66], [40, 55.5, 47.5, 66]], null, 2.9); path([[62.5, 66], [70, 55.5, 77.5, 66]], null, 2.9); }
+    else {
+      const blink = now % 3.4 > 3.28;
+      [[40, -1], [70, 1]].forEach(([x, m]) => {
+        if (blink) { path([[x - 6, 63], [x, 67, x + 6, 63]], null, 2.6); return; }
+        ell(x, 63, 5.7, 9); g.fillStyle = C.line; g.fill(); ell(x, 66.4, 4, 4.6); g.fillStyle = "#8a4f45"; g.fill(); ell(x - 1.7, 58.6, 2.3, 3); g.fillStyle = "#fff"; g.fill(); ell(x + 2, 67.4, 1.3, 1.5); g.fill();
+        path([[x - m * 6.6, 57], [x, 50, x + m * 7, 56.4]], null, 2.7); path([[x + m * 6.4, 56], [x + m * 8.6, 55.6, x + m * 10, 53.4]], null, 2.1);
+      });
+    }
+    path([[34, 45.5], [39.5, 42, 45, 44.4]], null, 1.6); path([[65, 44.4], [70.5, 42, 76, 45.5]], null, 1.6);
+    if (win) {
+      const lips = () => { g.beginPath(); g.moveTo(41, 76); g.quadraticCurveTo(55, 79.5, 69, 76); g.quadraticCurveTo(67, 91.5, 55, 91.5); g.quadraticCurveTo(43, 91.5, 41, 76); g.closePath(); }; lips(); g.save(); g.fillStyle = "#a02c3c"; g.fill(); g.clip(); g.fillStyle = "#fff"; g.fillRect(40, 74, 30, 6.4); g.fillStyle = "#f58a94"; ell(55, 91.5, 8.5, 4.8); g.fill(); g.restore(); lips(); g.lineWidth = 2; g.strokeStyle = C.line; g.stroke();
+    } else if (chop) { ell(55, 82, 4, 5); paint("#a02c3c", 1.9); } else path([[45, 79.5], [55, 88.5, 65, 79.5]], null, 2.2);
     // каре: пряди спереди, пробор сбоку
-    path([[65, 25], [58, 45, 38, 50], [36, 62, 39, 78], [41, 90, 35, 95.5], [28, 97, 26, 92], [20, 84, 23, 61], [25, 22, 65, 21.5]], C.hair, 2.2);
-    path([[64, 24], [70, 42, 77, 50], [80, 62, 76, 78], [74, 90, 79, 95.5], [86, 97, 88, 92], [93, 84, 90, 61], [88, 24, 64, 21.5]], C.hair, 2.2);
-    g.lineCap = "round"; g.strokeStyle = C.hair2; g.lineWidth = 2; [[54, 27, 34, 31, 30, 52], [44, 39, 33, 47, 31.5, 66], [29, 72, 28.5, 80, 31, 88], [73, 29, 83, 37, 84.5, 55], [84.5, 66, 86, 78, 82.5, 88]].forEach(([a, b, c, e, h, m]) => { g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(c, e, h, m); g.stroke(); });
-    // очки: в конце поднимаются на волосы
-    const gy = 63 - win * 26; [[44, 0], [68, 1]].forEach(([a]) => { rr(a - 10.5, gy - 7.5, 21, 15.5, 7); paint("#3b2430", 2.2); g.fillStyle = "#7d4a52"; rr(a - 8, gy + 1.5, 16, 4.6, 2.3); g.fill(); g.fillStyle = "#fff"; g.fillRect(a - 6.5, gy - 4.8, 5, 2); g.fillRect(a - 7.5, gy - 2.4, 2, 2); });
-    g.strokeStyle = C.line; g.lineWidth = 2.4; g.beginPath(); g.moveTo(53.5, gy - 2); g.quadraticCurveTo(56, gy - 4, 58.5, gy - 2); g.stroke();
+    path([[66, 13.5], [60, 36, 34, 44], [24, 52, 25, 70], [27, 88, 22, 97], [14, 98, 12, 92], [6, 76, 10, 54], [15, 12, 66, 11.5]], hr, 2.3);
+    path([[65, 13], [72, 34, 82, 43], [88, 54, 86, 72], [84, 88, 89, 97], [96, 98, 98, 92], [104, 76, 100, 54], [95, 16, 65, 11.5]], hr, 2.3);
+    g.strokeStyle = "rgba(255,214,226,.42)"; g.lineCap = "round"; [[3.6, 25, 27, 42, 17.5], [2.2, 19, 35, 16.5, 41], [3, 82, 21, 91, 31], [1.8, 15, 62, 15.5, 80], [1.8, 95, 58, 95, 74]].forEach(([w, a, b, c, h]) => { g.lineWidth = w; g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo((a + c) / 2 - (w > 3 ? 2 : 0), (b + h) / 2 - 2.6, c, h); g.stroke(); });
+    // очки: сидят на волосах, в конце падают на глаза с сердечками
+    const gy = 27 + drop * 36, tilt = 1 - Math.min(1, drop) * .12;
+    [[39.5, -1], [70.5, 1]].forEach(([x, m]) => {
+      rr(x - 13, gy - 9.5 * tilt, 26, 19 * tilt, 8.5); const gl = g.createLinearGradient(0, gy - 10, 0, gy + 10); gl.addColorStop(0, "#3a2033"); gl.addColorStop(1, "#9c5563"); paint(gl, 2.8);
+      if (drop > .7) { heart(x, gy + .6, 6.6 + Math.sin(now * 9) * .7); paint("#ff5b9a", 1.4); g.fillStyle = "#ffd3e4"; ell(x - 2.8, gy - 2.2, 1.6, 1.2); g.fill(); }
+      else { g.fillStyle = "rgba(255,255,255,.85)"; rr(x - 8.5, gy - 6, 8, 2.6, 1.3); g.fill(); ell(x - 8, gy - .6, 1.3, 1.3); g.fill(); }
+    });
+    path([[52, gy - 1], [55, gy - 3.6, 58, gy - 1]], null, 2.8);
+    // машущие руки поверх волос
+    if (win) limb(43, 104, 24, 114, 7, 103, -.3, 1);
+    limb(67, 104, 86, 114, 103, 103, .3 + Math.sin(now * (win ? 12 : 5)) * .2, -1);
+    if (win) [[8, 20, 6, "#ffcf3f"], [101, 26, 7.5, "#ff8fbf"], [104, 74, 4.6, "#7ed0ff"], [4, 62, 4.4, "#9be15d"], [80, 5, 4.4, "#7ed0ff"]].forEach(([x, y, r, c], q) => { const z = Math.sin(e * 5 + q * 1.4); if (z > -.4) spark(x, y, r * (.65 + z * .35), c); });
     g.restore();
   }
   function frame(ms) {
@@ -177,6 +205,7 @@
     });
     cucumber(); holdHand(); knife(); fly.forEach((f) => f()); 
     for (let q = bits.length - 1; q >= 0; q--) { const b = bits[q], d = now - b.t; if (d > .5) { bits.splice(q, 1); continue; } g.fillStyle = b.c; g.fillRect(b.x + Math.cos(b.a) * b.v * d, b.y - Math.sin(b.a) * b.v * d + 190 * d * d, 2.6, 2.6); }
+    if (end && now > end + .8) [[20, 116, 6, "#ffcf3f"], [214, 118, 7, "#ff8fbf"], [28, 190, 7, "#7ed0ff"], [186, 176, 5, "#9be15d"], [118, 66, 8, "#ffcf3f"], [70, 78, 5, "#ff8fbf"], [172, 74, 6, "#7ed0ff"]].forEach(([x, y, r, c], q) => { const z = Math.sin((now - end) * 5 + q * 1.7); if (z > -.3) spark(x, y, r * (.6 + z * .4), c); });
     masha();
     raf = requestAnimationFrame(frame);
   }
