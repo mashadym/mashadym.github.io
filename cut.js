@@ -17,14 +17,14 @@
   let side, ak, ax, ay; // аватар: масштаб и место
   function size() {
     vw = box.clientWidth; vh = box.clientHeight; side = vw > vh && vw >= 620;
-    const col = side ? Math.min(340, Math.max(190, vw * .25)) : 0, room = 206, BY = 130, BH = 172; // BY — середина доски, BH — её высота
+    const col = side ? Math.min(340, Math.max(190, vw * .25)) : 0, room = 206, BY = 130, BH = 172, dx = side ? vw * .05 : 0; // dx — вся композиция чуть правее центра; BY — середина доски, BH — её высота
     const u = side ? Math.min((vw - 2 * col) / W, vh * .74 / BH) : Math.min(vw / W, (vh - room - 60) / BH); // сколько экранных px в одном игровом
     px = Math.max(1.5, Math.min(2.4, u * .62));          // размер «пикселя» на экране
     cv.width = Math.ceil(vw / px); cv.height = Math.ceil(vh / px);
     cv.style.width = cv.width * px + "px"; cv.style.height = cv.height * px + "px";
-    k = u / px; ox = (vw - W * u) / 2 / px; oy = ((side ? vh / 2 : Math.min(vh / 2, vh - room - BH * u / 2)) - BY * u) / px; // доска ровно посередине экрана
+    k = u / px; ox = ((vw - W * u) / 2 + dx) / px; oy = ((side ? vh / 2 : Math.min(vh / 2, vh - room - BH * u / 2)) - BY * u) / px; // по высоте доска ровно посередине
     const au = side ? Math.min(col / 116, (vh - 170) / 150) : Math.min(1.42, vw / 270);
-    ak = au / px; ax = side ? Math.max(6, (ox * px - col) * .5) / px : -8 * ak; ay = cv.height - 140 * ak;
+    ak = au / px; ax = side ? (Math.max(6, (ox * px - dx - col) * .5) + dx) / px : -8 * ak; ay = cv.height - 140 * ak;
     const st = hud.style; st.cssText = "";
     if (side) { st.left = ax * px + 10 + "px"; st.width = col - 20 + "px"; st.bottom = 128 * au + "px"; }
     else { st.left = 112 * au + "px"; st.right = "12px"; st.bottom = 62 * au + "px"; }
