@@ -1,44 +1,40 @@
-// Заставка: звуковая машинка DYM-11. 16 звуков, дорожка на 16 шагов, крутилки, запись с микрофона.
+// Заставка: звуковая машинка DYM-11. 8 клавиш, две крутилки, ритм (Play) и запись с микрофона. Нажатое во время ритма повторяется по кругу, Stop всё сбрасывает.
 // Свои записи: положить файлы в v2/sounds/ и вписать сюда, например { aah: "sounds/aah.mp3" } — заменят синтезированные.
 const SAMPLES = {};
 (function () {
   const root = document.documentElement, box = document.getElementById("machine");
   const PADS = [
-    ["aah", "Aah", "voice", "Q"], ["ooh", "Ooh", "voice", "W"], ["hey", "Hey", "voice", "E"], ["sha", "Sha", "voice", "R"],
-    ["chord", "Chord", "keys", "T"], ["note", "Note", "keys", "Y"], ["bass", "Bass", "keys", "U"], ["bell", "Bell", "keys", "I"],
-    ["thump", "Thump", "buttons", "A"], ["clack", "Clack", "buttons", "S"], ["tick", "Tick", "buttons", "D"], ["type", "Typing", "buttons", "F"],
-    ["rain", "Rain", "outside", "G"], ["sea", "Sea", "outside", "H"], ["birds", "Birds", "outside", "J"], ["bike", "Bike", "outside", "K"]
+    ["aah", "Aah", "voice", "Q"], ["hey", "Hey", "voice", "W"], ["chord", "Chord", "keys", "E"], ["bell", "Bell", "keys", "R"],
+    ["clack", "Clack", "buttons", "A"], ["type", "Typing", "buttons", "S"], ["rain", "Rain", "outside", "D"], ["birds", "Birds", "outside", "F"]
   ].map(([id, name, group, key]) => ({ id, name, group, key, steps: new Array(16).fill(0) }));
-  const by = (id) => PADS.find((p) => p.id === id), put = (id, str) => (by(id).steps = [...str].map((c) => +(c === "x")));
+  const BEAT = [["thump", "x..x..x...x.x..."], ["tick", "x.x.x.x.x.x.x.xx"], ["bass", "x..x....x..x...."], ["clack", "....x.......x..."]]; // ритм под кнопкой Play
+  const by = (id) => PADS.find((p) => p.id === id);
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-  function starter() { PADS.forEach((p) => p.steps.fill(0)); put("thump", "x..x..x...x.x..."); put("clack", "....x.......x..x"); put("tick", "x.x.x.x.x.x.x.xx"); put("chord", "x.........x....."); put("bass", "x..x....x..x...."); put("sha", "............x..."); put("bike", "........x......."); }
+
 
   /* ---------- разметка ---------- */
   box.innerHTML = '<button class="mc-skip" type="button">Skip</button><div class="mc" role="group" aria-label="DYM-11, a small sound machine">' +
     '<div class="mc-name"><b>DYM-11</b><span>Sound machine<br>of Masha Dym</span></div>' +
-    '<div class="mc-screen"><canvas class="mc-wave" aria-hidden="true"></canvas><b class="mc-pos">01.01</b><span class="mc-say" role="status">Press any button</span><i class="mc-bpm"></i><i class="mc-mode"></i></div>' +
+    '<div class="mc-screen"><canvas class="mc-wave" aria-hidden="true"></canvas><b class="mc-pos">01.01</b><span class="mc-say" role="status">Press any key</span><i class="mc-bpm"></i><i class="mc-mode"></i></div>' +
     '<canvas class="mc-grill" aria-hidden="true"></canvas>' +
-    '<div class="mc-knobs"></div><div class="mc-mid"><div class="mc-pads"></div><div class="mc-steps" role="group" aria-label="Steps"></div></div>' +
-    '<div class="mc-side"><button data-a="play" class="k hot" type="button"><span>Play</span></button><button data-a="rec" class="k" type="button"><span>Rec</span></button><button data-a="mic" class="k" type="button"><span>Your voice</span></button><button data-a="mix" class="k pale" type="button"><span>Shuffle</span></button><button data-a="clear" class="k pale" type="button"><span>Clear</span></button><button data-a="open" class="k open" type="button"><span>Open portfolio</span></button></div></div>';
-  const $ = (s) => box.querySelector(s), say = $(".mc-say"), pos = $(".mc-pos"), bpmEl = $(".mc-bpm"), modeEl = $(".mc-mode"), padsEl = $(".mc-pads"), stepsEl = $(".mc-steps");
+    '<div class="mc-knobs"></div><div class="mc-pads"></div>' +
+    '<div class="mc-side"><button data-a="play" class="k hot" type="button"><span>Play</span></button><button data-a="mic" class="k" type="button"><span>Your voice</span></button><button data-a="open" class="k open" type="button"><span>Open portfolio</span></button></div></div>';
+  const $ = (s) => box.querySelector(s), say = $(".mc-say"), pos = $(".mc-pos"), bpmEl = $(".mc-bpm"), modeEl = $(".mc-mode"), padsEl = $(".mc-pads");
   PADS.forEach((p, i) => {
-    if (i % 4 === 0) padsEl.append(el("em", "g" + (i / 4), p.group));
     p.b = el("button", "pad " + p.group, "<span>" + p.name + "</span><kbd>" + p.key + "</kbd>"); p.b.type = "button"; p.b.style.setProperty("--n", i); padsEl.append(p.b);
     p.b.addEventListener("pointerdown", (e) => { e.preventDefault(); p.b.focus({ preventScroll: true }); hit(p); });
     p.b.addEventListener("click", (e) => { if (e.detail === 0) hit(p); }); // Enter и пробел
   });
-  const stepB = [...Array(16)].map((_, i) => { const b = el("button", "st"); b.type = "button"; b.onclick = () => { sel.steps[i] ^= 1; if (sel.steps[i] && !on) hitSound(sel); paint(); }; stepsEl.append(b); return b; });
-  let sel = PADS[8], on = false, rec = false, step = 0, micOn = false;
+  let sel = PADS[0], on = false, step = 0, micOn = false;
   function paint() {
-    stepB.forEach((b, i) => { b.className = "st " + sel.group + (sel.steps[i] ? " on" : "") + (on && i === shown ? " now" : ""); b.setAttribute("aria-pressed", !!sel.steps[i]); b.setAttribute("aria-label", sel.name + ", step " + (i + 1)); });
-    PADS.forEach((p) => { p.b.classList.toggle("sel", p === sel); p.b.classList.toggle("has", p.steps.some(Boolean)); });
-    $('[data-a="play"]').classList.toggle("on", on); $('[data-a="play"] span').textContent = on ? "Stop" : "Play"; $('[data-a="rec"]').classList.toggle("on", rec); $('[data-a="mic"]').classList.toggle("on", micOn);
-    bpmEl.textContent = Math.round(V.tempo) + " bpm"; modeEl.textContent = micOn ? "mic" : rec ? "rec" : on ? "loop" : "";
+    PADS.forEach((p) => { p.b.classList.toggle("has", p.steps.some(Boolean)); });
+    $('[data-a="play"]').classList.toggle("on", on); $('[data-a="play"] span').textContent = on ? "Stop" : "Play"; $('[data-a="mic"]').classList.toggle("on", micOn);
+    bpmEl.textContent = Math.round(V.tempo) + " bpm"; modeEl.textContent = micOn ? "mic" : on ? "loop" : "";
   }
 
   /* ---------- крутилки ---------- */
-  const V = { volume: 80, tempo: 96, tone: 100, echo: 18 };
-  const KN = [["volume", "Volume", 0, 100], ["tempo", "Tempo", 60, 170], ["tone", "Tone", 0, 100], ["echo", "Echo", 0, 100]];
+  const V = { volume: 85, tempo: 96, tone: 100, echo: 18 };
+  const KN = [["tempo", "Tempo", 60, 170], ["tone", "Tone", 0, 100]];
   KN.forEach(([k, name, lo, hi]) => {
     const w = el("div", "kn", "<span>" + name + "</span>"), d = el("div", "dial " + k, "<i></i>"); d.tabIndex = 0; d.setAttribute("role", "slider"); d.setAttribute("aria-label", name); d.setAttribute("aria-valuemin", lo); d.setAttribute("aria-valuemax", hi); w.append(d); $(".mc-knobs").append(w);
     const set = (v, talk) => { V[k] = Math.max(lo, Math.min(hi, v)); d.style.setProperty("--a", -135 + (V[k] - lo) / (hi - lo) * 270 + "deg"); d.setAttribute("aria-valuenow", Math.round(V[k])); knobs(); if (talk) { say.textContent = name + " " + Math.round(V[k]); paint(); } };
@@ -98,26 +94,20 @@ const SAMPLES = {};
   function hitSound(p) { audio(); sound(p, ac.currentTime + .005); flash(p); }
   function hit(p) {
     if (micOn) return; sel = p; hitSound(p); say.textContent = p.name + (buf[p.id] && p.own ? ", you" : "");
-    if (rec && on) { const d = 60 / V.tempo / 4, i = Math.round((ac.currentTime - t0) / d); p.steps[((i % 16) + 16) % 16] = 1; }
+    if (on) { const d = 60 / V.tempo / 4, i = Math.round((ac.currentTime - t0) / d); k = ((i % 16) + 16) % 16; p.steps[k] = 1; if (t0 + i * d >= next - .001) p.skip = k; say.textContent = p.name + " is in the loop"; }
     paint();
   }
 
   /* ---------- дорожка ---------- */
   let next = 0, timer, t0 = 0, shown = -1; const queue = [];
-  function sched() { while (next < ac.currentTime + .12) { const d = 60 / V.tempo / 4, at = next + (step % 2 ? d * .12 : 0); if (step === 0) t0 = next; PADS.forEach((p) => p.steps[step] && sound(p, at)); queue.push([step, at]); next += d; step = (step + 1) % 16; } }
-  function play(v) { audio(); on = v; clearInterval(timer); queue.length = 0; if (on) { step = 0; next = t0 = ac.currentTime + .06; timer = setInterval(sched, 25); sched(); say.textContent = "Add steps below"; } else { shown = -1; pos.textContent = "01.01"; say.textContent = "Stopped"; } paint(); }
-  function shuffle() {
-    const R = (id, p, base) => (by(id).steps = [...Array(16)].map((_, i) => +(base && base.includes(i) || Math.random() < p(i)))); const beat = (i) => i % 4 === 0, even = (i) => i % 2 === 0;
-    PADS.forEach((p) => p.steps.fill(0)); R("thump", (i) => beat(i) ? .55 : .12, [0]); R("clack", () => .06, [4, 12]); R("tick", (i) => even(i) ? .85 : .2); R("bass", (i) => even(i) ? .4 : .1, [0]); R("note", (i) => even(i) ? .3 : .08);
-    const one = (g, n) => { for (let i = 0; i < n; i++) { const a = PADS.filter((p) => p.group === g); a[Math.random() * 4 | 0].steps[(Math.random() * 8 | 0) * 2] = 1; } }; one("voice", 3); one("outside", 1); by("chord").steps[Math.random() < .5 ? 0 : 8] = 1;
-    if (!on) play(true); say.textContent = "New mix"; paint();
-  }
+  function sched() { while (next < ac.currentTime + .12) { const d = 60 / V.tempo / 4, at = next + (step % 2 ? d * .12 : 0); if (step === 0) t0 = next; BEAT.forEach(([id, s]) => s[step] === "x" && S[id](at)); PADS.forEach((p) => { if (p.steps[step] && p.skip !== step) sound(p, at); if (p.skip === step) p.skip = -1; }); queue.push([step, at]); next += d; step = (step + 1) % 16; } }
+  function play(v) { audio(); on = v; clearInterval(timer); queue.length = 0; if (on) { step = 0; next = t0 = ac.currentTime + .06; timer = setInterval(sched, 25); sched(); say.textContent = "Now press the keys"; } else { shown = -1; PADS.forEach((p) => { p.steps.fill(0); p.skip = -1; }); pos.textContent = "01.01"; say.textContent = "Stopped"; } paint(); }
 
   /* ---------- голос посетителя: остаётся в браузере, никуда не уходит ---------- */
   let mr;
   async function mic() {
     if (micOn) { mr && mr.state === "recording" && mr.stop(); return; }
-    if (sel.group !== "voice") sel = by("aah"); const p = sel; audio(); if (on) play(false);
+    const p = by("aah"); audio(); if (on) play(false);
     let st; try { say.textContent = "Allow the microphone"; st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } }); } catch (e) { say.textContent = "No microphone, sorry"; return; }
     micOn = true; paint(); say.textContent = "Say something now"; const ch = []; mr = new MediaRecorder(st); mr.ondataavailable = (e) => ch.push(e.data);
     mr.onstop = async () => {
@@ -146,9 +136,9 @@ const SAMPLES = {};
     if (ac) { audio.master.gain.setTargetAtTime(0, ac.currentTime, .12); setTimeout(() => !live && ac.suspend(), 700); }
     others.forEach((e) => (e.inert = false)); root.classList.remove("lock"); box.classList.add("bye"); setTimeout(() => { if (live) return; cancelAnimationFrame(raf); box.hidden = true; root.classList.remove("mc-on"); }, 750);
   }
-  const act = { play: () => play(!on), rec: () => { rec = !rec; if (rec && !on) play(true); say.textContent = rec ? "Play the pads, I remember" : "Rec off"; paint(); }, mic, mix: shuffle, clear: () => { PADS.forEach((p) => p.steps.fill(0)); say.textContent = "All clear"; paint(); }, open: leave };
+  const act = { play: () => play(!on), mic, open: leave };
   box.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (b) act[b.dataset.a](); }); $(".mc-skip").onclick = leave;
   addEventListener("keydown", (e) => { if (!live || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === "Escape") return leave(); if (e.repeat) return; const p = PADS.find((x) => "Key" + x.key === e.code); if (p) { hit(p); p.b.classList.add("down"); setTimeout(() => p.b.classList.remove("down"), 110); } else if (e.code === "Space" && !e.target.closest("button")) { e.preventDefault(); act.play(); } });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-machine]")) { e.preventDefault(); if (ac) { ac.resume(); knobs(); } openBox(); } });
-  KN.forEach(([k]) => KN[k](V[k])); starter(); paint(); if (root.classList.contains("mc-on")) openBox();
+  KN.forEach(([k]) => KN[k](V[k])); paint(); if (root.classList.contains("mc-on")) openBox();
 })();

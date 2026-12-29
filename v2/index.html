@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23dcc4ea'/><path d='M7 24V8l9 11 9-11v16' fill='none' stroke='black' stroke-width='3.4'/></svg>">
   <link rel="preload" href="fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="machine.css?v=2">
+  <link rel="stylesheet" href="machine.css?v=3">
   <!-- Звуковая машинка: первый вход и обновление страницы. По ссылке на кейс (#/shu) не показывается -->
   <script>
     (function () { var seen = false, nav = (performance.getEntriesByType("navigation")[0] || {}).type; try { seen = !!sessionStorage.getItem("machine"); } catch (e) {} if (location.hash.indexOf("#/") !== 0 && (nav === "reload" || !seen)) document.documentElement.classList.add("mc-on"); })();
@@ -124,7 +124,7 @@
     <p class="act"><button class="btn" type="button" id="caseMore"></button></p>
   </dialog>
 
-  <script src="machine.js?v=2" onerror="document.documentElement.classList.remove('mc-on')"></script>
+  <script src="machine.js?v=3" onerror="document.documentElement.classList.remove('mc-on')"></script>
   <script src="projects.js?v=2"></script>
   <script src="arts.js?v=2"></script>
   <script src="script.js?v=2"></script>
