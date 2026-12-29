@@ -296,3 +296,18 @@ body.menu-open { overflow: hidden; }
 
 /* Страница без вертикального имени (About) */
 .no-wordmark { --wordmark-w: 0px; }
+
+/* ---------- Заставка-игра на главной (cut.js) ---------- */
+#cut { display: none; }
+.cut-lock, .cut-lock body { overflow: hidden; }
+.cut-on #cut { display: block; position: fixed; inset: 0; z-index: 100; background: var(--accent); cursor: pointer; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#cut canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.cut-hud { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(300px, calc(100% - 28px)); padding: 9px 16px 13px; text-align: center; background: var(--bg); border: 2px solid #33233d; border-radius: 14px; }
+.cut-tip { font-family: var(--display); font-size: 20px; line-height: 1.2; margin-bottom: 8px; color: #33233d; }
+.cut-bar { display: flex; gap: 4px; }
+.cut-bar i { flex: 1; height: 9px; border-radius: 3px; border: 1.5px solid #33233d; background: #f3e8f5; transition: background .15s; }
+.cut-bar i.on { background: #73bb58; }
+#cut button { position: absolute; top: 10px; right: 6px; padding: 8px; border: 0; background: none; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; color: #33233d; cursor: pointer; }
+#cut button:hover { text-decoration: underline; text-underline-offset: 3px; }
+#cut.bye { transform: translateY(-100%); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+@media (prefers-reduced-motion: reduce) { #cut.bye { transform: none; opacity: 0; transition: opacity .4s; } }

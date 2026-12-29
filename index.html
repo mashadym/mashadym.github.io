@@ -4,14 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masha Dym — Design works</title>
-  <meta name="claude:search" content="A graphic design portfolio laid out like a fashion e-shop: an irregular grid of project images with small serif captions and a giant vertical name running down the right edge. Visitors scroll the works and click any image to open the whole project with its description. Styled after minimalist luxury fashion store homepages.">
+  <meta name="claude:search" content="A graphic design portfolio laid out like a fashion e-shop: an irregular grid of project images with small serif captions. Visitors first slice a cucumber in a tiny pixel cooking game, then scroll the works and click any image to open the whole project with its description. Styled after minimalist luxury fashion store homepages.">
   <meta name="description" content="Masha Dym — graphic designer. Branding, type, packaging, books.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=28">
+  <link rel="stylesheet" href="style.css?v=29">
+  <!-- Заставка-игра (cut.js): включаем до отрисовки, чтобы сайт не мелькал. Убрать совсем: удалить этот блок, <div id="cut"> и cut.js -->
+  <script>
+    (function () {
+      var seen = false, nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+      try { seen = !!sessionStorage.getItem("cut"); } catch (e) {}
+      var inside = document.referrer.indexOf(location.origin + location.pathname.replace(/[^/]*$/, "")) === 0;
+      if (nav === "reload" || (nav !== "back_forward" && !seen && !inside)) document.documentElement.classList.add("cut-on", "cut-lock");
+    })();
+  </script>
 </head>
 <body data-page="work">
+  <div id="cut" role="dialog" aria-label="A small game: slice the cucumber to enter the site">
+    <canvas aria-hidden="true"></canvas>
+    <div class="cut-hud"><p class="cut-tip" role="status">Click to slice</p><div class="cut-bar" aria-hidden="true"></div></div>
+    <button type="button">Skip</button>
+  </div>
   <header class="top">
     <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     <nav class="util">
@@ -62,6 +76,7 @@
     </figure>
   </dialog>
 
+  <script src="cut.js?v=1" onerror="document.documentElement.classList.remove('cut-on','cut-lock')"></script>
   <script src="site.js?v=23"></script>
   <script src="projects.js?v=30"></script>
   <script src="script.js?v=28"></script>
