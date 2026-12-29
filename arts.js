@@ -30,7 +30,8 @@ window.PROJECTS = [
     "text": "",
     "images": [
       {
-        "src": "arts/custom-tshirt-1.jpg",
+        "video": "arts/custom-tshirt-kiss.mp4",
+        "poster": "arts/custom-tshirt-kiss.jpg",
         "w": 1800,
         "h": 1540
       },
