@@ -60,7 +60,7 @@
   const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
 
   // Тексты
-  set("intro", S.intro || "");
+  set("intro", (S.intro || "").replace(/\. (Ex|Work with) /g, ".\n$1 "));
   set("wordmark", S.name || "");
   set("statement", (S.intro || "").replace(/\. (Ex|Work with) /g, ".\n$1 "));  // «Ex» и «Work with» — с новой строки
 
@@ -178,7 +178,7 @@
     }
     if (viewer.showModal) viewer.showModal();
     // открываем с самого начала, чтобы первая картинка была видна целиком
-    holder.scrollTop = 0;
+    holder.scrollTop = 0; viewer.scrollTop = 0;
     if (k > 0) { const t = holder.querySelector("#v" + k); if (t) holder.scrollTop = t.offsetTop - holder.offsetTop; }
   }
   if (viewer) {

@@ -216,6 +216,7 @@
     raf = requestAnimationFrame(frame);
   }
 
+  if (matchMedia("(pointer: coarse)").matches) tip.textContent = tip.textContent.replace("Click", "Tap");
   size(); addEventListener("resize", size);
   box.addEventListener("pointerdown", (e) => { if (!e.target.closest("button") && !done) { e.preventDefault(); click(); } });
   addEventListener("keydown", (e) => { if (done || e.repeat) return; if (e.key === "Escape") close(); else if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")) { e.preventDefault(); click(); } });
