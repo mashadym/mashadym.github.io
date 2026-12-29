@@ -46,19 +46,24 @@ window.PROJECTS = [
         "h": 1440
       },
       {
-        "src": "media/shu-1.jpg",
+        "src": "media/shu-photo.jpg",
         "w": 1800,
         "h": 1135
       },
       {
-        "src": "media/shu-2.jpg",
-        "w": 1800,
-        "h": 1135
+        "src": "media/shu-posts.jpg",
+        "w": 2400,
+        "h": 1514
       },
       {
-        "src": "media/shu-3.jpg",
-        "w": 1800,
-        "h": 1135
+        "src": "media/shu-gift-card.jpg",
+        "w": 2400,
+        "h": 1363
+      },
+      {
+        "src": "media/shu-profile.jpg",
+        "w": 2400,
+        "h": 1514
       },
       {
         "src": "media/shu-5.jpg",
