@@ -32,7 +32,7 @@ window.PROJECTS = [
     "title": "SHU",
     "tag": "Social",
     "meta": "with Adept.works",
-    "text": "SHU is a brand of concise functional clothing and household items. (social media posts and stories, gift card)",
+    "text": "SHU is a brand of concise functional clothing and household items. (social media posts and stories, gift card, newsletters)",
     "credits": [
       ["Client", "SHU"],
       ["Studio", "Adept.works"],
@@ -75,6 +75,12 @@ window.PROJECTS = [
         "src": "media/shu-5.jpg",
         "w": 1800,
         "h": 1135
+      },
+      {
+        "video": "media/shu-mail.mp4",
+        "poster": "media/shu-mail.jpg",
+        "w": 1920,
+        "h": 1210
       }
     ]
   },
