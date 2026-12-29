@@ -40,6 +40,12 @@ window.PROJECTS = [
         "h": 1012
       },
       {
+        "video": "media/shu-cards.mp4",
+        "poster": "media/shu-cards.jpg",
+        "w": 2560,
+        "h": 1440
+      },
+      {
         "src": "media/shu-1.jpg",
         "w": 1800,
         "h": 1135
