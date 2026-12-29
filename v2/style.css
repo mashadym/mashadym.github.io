@@ -57,7 +57,7 @@ a.pill.dark:hover { background: var(--tomato); color: #000; }
 
 /* цветные секции */
 .sec { padding: clamp(80px, 9.6vw, 190px) var(--m); scroll-margin-top: 0; }
-.lilac { background: var(--lilac); } .lime { background: var(--lime); } .sky { background: var(--sky); } .black { background: var(--plum); color: #fff; }
+.lilac { background: var(--lilac); } .sky { background: var(--sky); } .black { background: var(--plum); color: #fff; }
 .hero + .sec { margin-top: clamp(70px, 7.6vw, 150px); }
 h2 { font-size: var(--l); line-height: 1.02; text-align: center; text-transform: uppercase; letter-spacing: -.02em; text-wrap: balance; margin: 0 auto clamp(44px, 5.2vw, 100px); max-width: 80vw; }
 h2.big { font-size: var(--xl); line-height: .92; letter-spacing: -.035em; max-width: 86vw; }
@@ -74,8 +74,8 @@ h2.big { font-size: var(--xl); line-height: .92; letter-spacing: -.035em; max-wi
 .card:hover .shot > * { transform: scale(1.035); }
 .cap { display: block; padding: 1em 1em 0; line-height: 1.16; }
 .cap span { display: block; }
-.cap .meta { color: #ff3d12; }
-.lime .cap .meta { color: #5a7200; } .black .cap .meta { color: var(--lime); }
+.cap .meta { color: #767679; }
+.black .cap .meta { color: #a79fae; }
 #gridArts .shot { aspect-ratio: 1; }
 /* Identities: от края до края, по две, встык и без скруглений */
 #identity { padding-inline: 0; }
