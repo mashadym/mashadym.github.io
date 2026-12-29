@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <!-- Заставка-игра (cut.js): включаем до отрисовки, чтобы сайт не мелькал. Убрать совсем: удалить этот блок, <div id="cut"> и cut.js -->
   <script>
     (function () {
@@ -45,14 +45,11 @@
     <a href="contact.html">Contact</a>
   </nav>
 
-  <!-- Видео во всю ширину. Чтобы заменить: положите файл в media/ и поменяйте src и poster -->
-  <section class="hero">
-    <video src="media/hero-6653.mp4" poster="media/hero-6653.jpg" autoplay muted loop playsinline preload="auto"></video>
-  </section>
-
 
   <main id="top">
     <nav class="sections" id="sections"></nav>
+    <!-- Нумерованный список кейсов: собирается сам из projects.js -->
+    <section class="index" aria-label="Selected cases"><h2>Selected cases</h2><ol id="caseIndex"></ol></section>
     <section class="grid" id="work" aria-label="Design works"></section>
 
     <section class="statement" id="about">
@@ -79,6 +76,6 @@
   <script src="cut.js?v=4" onerror="document.documentElement.classList.remove('cut-on','cut-lock')"></script>
   <script src="site.js?v=23"></script>
   <script src="projects.js?v=30"></script>
-  <script src="script.js?v=28"></script>
+  <script src="script.js?v=29"></script>
 </body>
 </html>

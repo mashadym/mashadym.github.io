@@ -142,6 +142,19 @@ main, .foot { margin-right: var(--wordmark-w); }
 .card .cap h3 { font-weight: 400; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card .cap p { color: var(--muted); font-style: italic; }
 
+/* Главная: кейсы по два в ряд, сверху список с номерами */
+[data-page="work"] .sections { padding-top: 56px; }
+[data-page="work"] .card { width: calc((100% - 12px) / 2); }
+[data-page="work"] .card .cap, [data-page="work"] .card .cap h3 { font-size: 13px; white-space: pre; }
+[data-page="work"] .card .cap p { white-space: normal; }
+.index { display: grid; grid-template-columns: calc((100% - 12px) / 2) 1fr; gap: 12px; padding: 22px var(--pad) 40px; font-size: 13px; }
+.index h2 { font-weight: 400; font-size: 13px; }
+.index ol { list-style: none; columns: 2; column-gap: 12px; }
+.index li { break-inside: avoid; }
+.index button { display: flex; width: 100%; padding: 2px 0; border: 0; background: none; font: inherit; line-height: 1.3; color: inherit; text-align: left; cursor: pointer; }
+.index button span { flex: 0 0 28px; font-family: var(--sans); font-size: 10px; line-height: 17px; color: var(--muted); }
+.index button:hover { font-style: italic; }
+
 /* Заглушка, пока картинки нет */
 .placeholder {
   position: absolute; inset: 0;
@@ -235,7 +248,11 @@ main, .foot { margin-right: var(--wordmark-w); }
 
   /* работы — по две в ряд, мелкие подписи */
   .grid { gap: 32px 0; padding: 0 var(--pad); }
-  .card { width: 100%; }
+  .card, [data-page="work"] .card { width: 100%; }
+  [data-page="work"] .sections { padding-top: 26px; }
+  .index { grid-template-columns: 1fr; padding: 10px var(--pad) 30px; }
+  .index ol { column-gap: 16px; }
+  .index button { padding: 5px 0; }
   .card .cap h3, .card .cap p { font-size: 12px; }
 
   /* окно проекта на весь экран */
@@ -314,3 +331,6 @@ body.menu-open { overflow: hidden; }
 #cut button:hover { text-decoration: underline; text-underline-offset: 3px; }
 #cut.bye { transform: translateY(-100%); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
 @media (prefers-reduced-motion: reduce) { #cut.bye { transform: none; opacity: 0; transition: opacity .4s; } }
+
+/* переход по ссылке #work показывает страницу с самого верха, вместе со списком */
+[data-page="work"] #work { scroll-margin-top: 100vh; }
