@@ -127,14 +127,7 @@
 
   // Сетка: одна карточка на проект (обложка = первая картинка).
   // Все карточки одной высоты, ширина зависит от пропорций картинки.
-  // На главной сверху — нумерованный список, номера повторяются в подписях
-  const list = $("caseIndex"), num = (i) => String(i + 1).padStart(2, "0");
-  if (list) P.forEach((p, pi) => {
-    const li = document.createElement("li"), b = document.createElement("button"), n = document.createElement("span");
-    b.type = "button"; n.textContent = num(pi); b.append(n, p.title);
-    b.addEventListener("click", () => open(pi, 0));
-    li.appendChild(b); list.appendChild(li);
-  });
+  const num = (i) => String(i + 1).padStart(2, "0"); // номера в подписях на главной
   const grid = $("work");
   if (grid) P.forEach((p, pi) => {
     const cover = (p.images || [])[0];
@@ -145,7 +138,7 @@
     const cap = document.createElement("div");
     cap.className = "cap";
     const h = document.createElement("h3");
-    h.textContent = (list ? num(pi) + "  " : "") + (p.tag ? "[" + p.tag + "] " : "") + p.title;
+    h.textContent = (PAGE === "work" ? num(pi) + "  " : "") + (p.tag ? "[" + p.tag + "] " : "") + p.title;
     const m = document.createElement("p");
     m.textContent = p.meta || "";
     cap.append(h, m);
