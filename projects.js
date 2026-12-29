@@ -16,9 +16,9 @@ window.PROJECTS = [
         "h": 1138
       },
       {
-        "src": "media/lume-2.jpg",
-        "w": 1800,
-        "h": 1138
+        "src": "media/lume-cards.jpg",
+        "w": 2400,
+        "h": 1518
       },
       {
         "video": "media/lume-video3.mp4",
