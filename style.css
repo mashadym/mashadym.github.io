@@ -316,8 +316,8 @@ body.menu-open { overflow: hidden; }
 .cut-bar { display: flex; gap: 4px; }
 .cut-bar i { flex: 1; height: 9px; border-radius: 3px; border: 1.5px solid #33233d; background: #f3e8f5; transition: background .15s; }
 .cut-bar i.on { background: #73bb58; }
-#cut button { position: absolute; top: 10px; right: 6px; padding: 8px; border: 0; background: none; font-family: var(--sans); font-size: 12px; text-transform: uppercase; letter-spacing: .02em; color: #33233d; cursor: pointer; }
-#cut button:hover { text-decoration: underline; text-underline-offset: 3px; }
+#cut button { position: absolute; top: 14px; right: 14px; padding: 11px 20px; border: 2.5px solid #33233d; border-radius: 14px; background: #fff; font-family: var(--sans); font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: .02em; color: #33233d; cursor: pointer; }
+#cut button:hover { background: #33233d; color: #fff; }
 #cut.bye { transform: translateY(-100%); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
 @media (prefers-reduced-motion: reduce) { #cut.bye { transform: none; opacity: 0; transition: opacity .4s; } }
 

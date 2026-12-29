@@ -1,15 +1,15 @@
-// Заставка-игра на главной: 7 кликов режут огурец, из кружочков складывается имя, потом открывается сайт.
+// Заставка-игра на главной: 5 кликов режут огурец (буквы MASHA), остаток нож дорезает сам (DYM), потом открывается сайт.
 // Слово и цвета — в начале файла. Показывается при входе на сайт и при обновлении страницы, не при переходах внутри сайта.
 (function () {
   const root = document.documentElement, box = document.getElementById("cut");
   if (!box || !root.classList.contains("cut-on")) return;
-  const ROWS = ["MASHA", "DYM"], LET = ROWS.join("").split(""), CUTS = LET.length - 1;
+  const ROWS = ["MASHA", "DYM"], LET = ROWS.join("").split(""), CUTS = LET.length - 1, CLICKS = 5;
   const C = { line: "#33233d", cloth: "#d9bfe0", cloth2: "#e6d3eb", wood: "#f0bf7d", wood2: "#e2a55e", wood3: "#c98745", skin: "#fbdcc6", skin2: "#f1b99b", hair: "#30232f", hair2: "#5d4150", gold: "#f6c445",
     green: "#4c9a45", green2: "#73bb58", green3: "#2f7440", flesh: "#e4f2b4", flesh2: "#c6e08a", seed: "#fbffe6", steel: "#dfe6ee", steel2: "#a9b6c6" };
   const cv = box.querySelector("canvas"), g = cv.getContext("2d"), tip = box.querySelector(".cut-tip"), bar = box.querySelector(".cut-bar"), hud = box.querySelector(".cut-hud");
   const others = [...document.body.children].filter((e) => e !== box && e.tagName !== "SCRIPT");
   others.forEach((e) => (e.inert = true));
-  for (let i = 0; i < CUTS; i++) bar.appendChild(document.createElement("i"));
+  for (let i = 0; i < CLICKS; i++) bar.appendChild(document.createElement("i"));
 
   const W = 236, H = 252, T = 15, R = 19, CX = W / 2, X0 = 46, CY = 84; // размеры сцены в «пикселях игры»
   let vw, vh, px, k, ox, oy, n = 0, last = -9, end = 0, done = false, raf, slide = 0, now = 0;
@@ -17,12 +17,12 @@
   let side, ak, ax, ay; // аватар: масштаб и место
   function size() {
     vw = box.clientWidth; vh = box.clientHeight; side = vw > vh && vw >= 620;
-    const col = side ? Math.min(340, Math.max(190, vw * .25)) : 0, room = side ? 24 : 196;
-    const u = Math.min((vw - col) / W, (vh - room) / H); // сколько экранных px в одном игровом
+    const col = side ? Math.min(340, Math.max(190, vw * .25)) : 0, room = 206, BY = 130, BH = 172; // BY — середина доски, BH — её высота
+    const u = side ? Math.min((vw - 2 * col) / W, vh * .74 / BH) : Math.min(vw / W, (vh - room - 60) / BH); // сколько экранных px в одном игровом
     px = Math.max(1.5, Math.min(2.4, u * .62));          // размер «пикселя» на экране
     cv.width = Math.ceil(vw / px); cv.height = Math.ceil(vh / px);
     cv.style.width = cv.width * px + "px"; cv.style.height = cv.height * px + "px";
-    k = u / px; ox = (col + (vw - col - W * u) / 2) / px; oy = Math.max(0, ((vh - room) - H * u) / 2) / px + 26 * k;
+    k = u / px; ox = (vw - W * u) / 2 / px; oy = ((side ? vh / 2 : Math.min(vh / 2, vh - room - BH * u / 2)) - BY * u) / px; // доска ровно посередине экрана
     const au = side ? Math.min(col / 116, (vh - 170) / 150) : Math.min(1.42, vw / 270);
     ak = au / px; ax = side ? Math.max(6, (ox * px - col) * .5) / px : -8 * ak; ay = cv.height - 140 * ak;
     const st = hud.style; st.cssText = "";
@@ -34,15 +34,21 @@
   const clamp = (v) => Math.max(0, Math.min(1, v)), out = (v) => 1 - Math.pow(1 - clamp(v), 3);
   const back = (v) => { v = clamp(v) - 1; return v * v * (2.4 * v + 1.4) + 1; };
 
+  let clicks = 0;
+  function click() {
+    if (clicks >= CLICKS) return;
+    bar.children[clicks++].className = "on"; cut();
+    const l = CLICKS - clicks;
+    tip.textContent = l ? (l === 1 ? "One more!" : ["Chop!", "Nice!"][clicks % 2] + " " + l + " to go") : "Bon appétit!";
+    if (!l) for (let i = 1; n + i <= CUTS; i++) setTimeout(cut, i * 230); // остаток нож дорезает сам
+  }
   function cut() {
     if (n >= CUTS) return;
     const t = performance.now() / 1000;
     slices.push({ i: n, t: t + .06, x: X0 - T / 2, y: CY });
-    n++; last = t; bar.children[n - 1].className = "on";
+    n++; last = t;
     for (let q = 0; q < 9; q++) bits.push({ t, x: X0, y: CY + (Math.random() - .5) * 26, a: Math.PI * (.6 + Math.random() * .8), v: 30 + Math.random() * 55, c: Math.random() < .5 ? C.green2 : C.flesh });
-    const l = CUTS - n;
-    tip.textContent = l ? (l === 1 ? "One more!" : ["Chop!", "Nice!", "Keep going!"][n % 3] + " " + l + " to go") : "Bon appétit!";
-    if (!l) { end = t; slices.push({ i: CUTS, t: t + .38, x: X0 + T / 2, y: CY }); setTimeout(close, 2300); }
+    if (n === CUTS) { end = t; slices.push({ i: CUTS, t: t + .38, x: X0 + T / 2, y: CY }); setTimeout(close, 2300); }
   }
   function close() {
     if (done) return; done = true;
@@ -211,8 +217,8 @@
   }
 
   size(); addEventListener("resize", size);
-  box.addEventListener("pointerdown", (e) => { if (!e.target.closest("button") && !done) { e.preventDefault(); cut(); } });
-  addEventListener("keydown", (e) => { if (done || e.repeat) return; if (e.key === "Escape") close(); else if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")) { e.preventDefault(); cut(); } });
+  box.addEventListener("pointerdown", (e) => { if (!e.target.closest("button") && !done) { e.preventDefault(); click(); } });
+  addEventListener("keydown", (e) => { if (done || e.repeat) return; if (e.key === "Escape") close(); else if ((e.key === " " || e.key === "Enter") && !e.target.closest("button")) { e.preventDefault(); click(); } });
   box.querySelector("button").addEventListener("click", close);
   raf = requestAnimationFrame(frame);
 })();
