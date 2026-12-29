@@ -6,5 +6,5 @@ window.SITE = {
     { key: "work", label: "Design works", href: "index.html#work" },
     { key: "arts", label: "Arts and Crafts", href: "arts.html#work" },
   ],
-  updated: "Updated 18.12.2026",
+  updated: "Updated 29.12.2026",
 };

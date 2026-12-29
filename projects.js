@@ -384,6 +384,126 @@ window.PROJECTS = [
     ]
   },
   {
+    "title": "Art of Glass",
+    "tag": "Book",
+    "meta": "Editorial",
+    "text": "Art of Glass is a research book on how glass objects take on a natural character: not by literally copying nature, but through a combination of form, optical properties and traces of physical processes such as flow, solidification, layering, air bubbles and inclusions",
+    "images": [
+      {
+        "src": "media/art-of-glass-1.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-3.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "video": "media/art-of-glass-spreads.mp4",
+        "poster": "media/art-of-glass-spreads.jpg",
+        "w": 1600,
+        "h": 900
+      },
+      {
+        "src": "media/art-of-glass-5.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-6.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "video": "media/art-of-glass-flip.mp4",
+        "poster": "media/art-of-glass-flip.jpg",
+        "w": 1440,
+        "h": 810
+      },
+      {
+        "src": "media/art-of-glass-7.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-8.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-9.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-10.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-11.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-12.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-13.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-14.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-15.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-16.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-17.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-18.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-19.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-20.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-21.jpg",
+        "w": 1800,
+        "h": 1012
+      },
+      {
+        "src": "media/art-of-glass-22.jpg",
+        "w": 1800,
+        "h": 1012
+      }
+    ]
+  },
+  {
     "title": "Book about Cycling",
     "tag": "Book",
     "meta": "Editorial",
@@ -441,35 +561,6 @@ window.PROJECTS = [
         "src": "media/book-about-videoart-4.jpg",
         "w": 1800,
         "h": 1113
-      }
-    ]
-  },
-  {
-    "title": "A.sh",
-    "tag": "App",
-    "meta": "Architecture talk",
-    "text": "A.SH is an app for sharing thoughts and conversations about architecture. It lets users post images, notes, and reflections, creating a space where anyone interested in the built environment can exchange ideas.",
-    "images": [
-      {
-        "src": "images/a-sh-1.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "src": "images/a-sh-2.jpg",
-        "w": 1800,
-        "h": 1138
-      },
-      {
-        "src": "images/a-sh-3.jpg",
-        "w": 1800,
-        "h": 1013
-      },
-      {
-        "video": "media/a-sh-video1.mp4",
-        "poster": "media/a-sh-video1.jpg",
-        "w": 1280,
-        "h": 720
       }
     ]
   }
