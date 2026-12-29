@@ -302,8 +302,11 @@ body.menu-open { overflow: hidden; }
 .cut-lock, .cut-lock body { overflow: hidden; }
 .cut-on #cut { display: block; position: fixed; inset: 0; z-index: 100; background: var(--accent); cursor: pointer; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 #cut canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
-.cut-hud { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(300px, calc(100% - 28px)); padding: 9px 16px 13px; text-align: center; background: var(--bg); border: 2px solid #33233d; border-radius: 14px; }
-.cut-tip { font-family: var(--display); font-size: 20px; line-height: 1.2; margin-bottom: 8px; color: #33233d; }
+.cut-hud { position: absolute; padding: 13px 16px 14px; background: var(--bg); border: 2.5px solid #33233d; border-radius: 18px; }
+/* хвостик облачка */
+.cut-hud::after { content: ""; position: absolute; width: 16px; height: 16px; background: var(--bg); border: solid #33233d; border-width: 0 2.5px 2.5px 0; left: -9px; bottom: 22px; transform: rotate(135deg); }
+.cut-hud.side::after { left: 42%; bottom: -10px; transform: rotate(45deg); }
+.cut-tip { font-family: var(--display); font-size: clamp(17px, 1.6vw, 23px); line-height: 1.2; margin-bottom: 11px; color: #33233d; }
 .cut-bar { display: flex; gap: 4px; }
 .cut-bar i { flex: 1; height: 9px; border-radius: 3px; border: 1.5px solid #33233d; background: #f3e8f5; transition: background .15s; }
 .cut-bar i.on { background: #73bb58; }
