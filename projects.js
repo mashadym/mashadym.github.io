@@ -25,6 +25,11 @@ window.PROJECTS = [
         "poster": "media/lume-video3.jpg",
         "w": 1280,
         "h": 720
+      },
+      {
+        "src": "media/lume-magazine.jpg",
+        "w": 2400,
+        "h": 1350
       }
     ]
   },
