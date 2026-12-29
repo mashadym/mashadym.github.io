@@ -62,7 +62,7 @@
   // Тексты
   set("intro", S.intro || "");
   set("wordmark", S.name || "");
-  set("statement", (S.intro || "").replace(". Ex ", ".\nEx "));  // «Ex» — с новой строки
+  set("statement", (S.intro || "").replace(/\. (Ex|Work with) /g, ".\n$1 "));  // «Ex» и «Work with» — с новой строки
 
   // Активный пункт в верхнем меню
   document.querySelectorAll(".util a").forEach((a) => {
