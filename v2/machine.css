@@ -1,0 +1,55 @@
+/* Звуковая машинка. Цвета — здесь */
+.machine { --body: #f6f1ea; --edge: #d9cfd6; --pink: #ff9fc8; --pink-d: #e0679c; --hot: #ff6aa9; --hot-d: #c93d7c; --pale: #ffd3e4; --pale-d: #e7a5c0; display: none; }
+.mc-on .machine { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--lilac); overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.machine.bye { transform: translateY(-100%); transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+.mc-skip { position: absolute; top: var(--m); right: var(--m); font-size: clamp(20px, 1.62vw, 30px); line-height: 1.12; }
+.mc-skip:hover { text-decoration: underline; text-underline-offset: .14em; }
+/* 1em = 1% ширины корпуса */
+.mc { font: 400 min(.93vw, 1.86vh)/1 "Engine11", monospace; letter-spacing: .02em; word-spacing: 0; color: var(--plum); width: 100em; padding: 2.2em; display: grid; grid-template-columns: 19em 1fr 17em; grid-template-rows: 11.5em auto; gap: 2em; background: var(--body); border-radius: 1.4em; box-shadow: inset 0 .18em 0 #fff, inset 0 -.5em 0 var(--edge), 0 .9em 0 -.1em #bda6c9, 0 3.4em 4em -1em rgba(70, 30, 95, .45); }
+.mc button { font: inherit; letter-spacing: inherit; }
+.mc-name { display: flex; flex-direction: column; justify-content: space-between; }
+.mc-name b { font-size: 4.5em; font-weight: 400; line-height: .9; } .mc-name span { font-size: 1.35em; line-height: 1.2; }
+.mc-screen { position: relative; border-radius: .6em; background: var(--plum); color: #d9ec5a; overflow: hidden; box-shadow: inset 0 .3em .8em rgba(0, 0, 0, .55), 0 .12em 0 #fff; }
+.mc-screen > * { position: absolute; font-style: normal; font-weight: 400; }
+.mc-wave { left: 22em; right: 1.6em; top: 1.3em; width: calc(100% - 23.6em); height: 5.2em; }
+.mc-pos { left: .32em; top: .27em; font-size: 5.4em; } .mc-say { left: 1.05em; bottom: .75em; font-size: 1.75em; white-space: nowrap; }
+.mc-bpm { right: 1.1em; bottom: .85em; font-size: 1.55em; } .mc-mode { right: 6.8em; bottom: .85em; font-size: 1.55em; color: var(--hot); }
+.mc-grill { width: 100%; height: 100%; }
+.mc-knobs { display: grid; grid-template-columns: 1fr 1fr; align-content: space-between; justify-items: center; gap: 1.4em 0; }
+.kn { display: grid; justify-items: center; gap: .9em; } .kn span { font-size: 1.15em; }
+.dial { --a: 0deg; position: relative; width: 7.4em; height: 7.4em; border-radius: 50%; background: radial-gradient(circle at 50% 42%, #fff 0 34%, #efe4ea 35% 60%, #e3d5de 61%); box-shadow: 0 .5em 0 #c9b8c5, 0 1.2em 1.2em rgba(70, 30, 95, .28); cursor: grab; touch-action: none; }
+.dial:active { cursor: grabbing; } .dial.volume { background: radial-gradient(circle at 50% 42%, #ff97c3 0 34%, var(--hot) 35% 60%, #ee5697 61%); box-shadow: 0 .5em 0 var(--hot-d), 0 1.2em 1.2em rgba(70, 30, 95, .28); }
+.dial i { position: absolute; inset: 0; transform: rotate(var(--a)); } .dial i::before { content: ""; position: absolute; left: 50%; top: .5em; width: .55em; height: 2em; margin-left: -.275em; border-radius: .2em; background: var(--plum); }
+.mc-mid { display: grid; gap: 2em; align-content: space-between; }
+.mc-pads { display: grid; grid-template-columns: repeat(8, 1fr); gap: .9em; }
+.mc-pads em { font-style: normal; font-size: 1.15em; grid-column: span 4; order: 0; } .mc-pads .g2, .mc-pads .g3 { order: 2; margin-top: .5em; } .mc-pads .pad { order: 1; } .mc-pads .buttons, .mc-pads .outside { order: 3; }
+.pad, .k, .st { --c: var(--pink); --d: var(--pink-d); position: relative; display: block; border-radius: .7em; background: var(--c); color: var(--plum); box-shadow: inset 0 .16em 0 rgba(255, 255, 255, .55), 0 .55em 0 var(--d), 0 1.1em .9em rgba(70, 30, 95, .25); transition: transform .06s, box-shadow .06s, background .12s; }
+.pad { height: 8.6em; text-align: left; } .pad span { position: absolute; left: .7em; top: .7em; font-size: 1.2em; } .pad kbd { position: absolute; right: .75em; bottom: .7em; font: inherit; opacity: .55; }
+.pad::after { content: ""; position: absolute; left: .9em; bottom: .9em; width: .8em; height: .8em; border-radius: 50%; background: rgba(43, 30, 53, .18); } .pad.has::after { background: var(--plum); }
+.voice { --c: var(--hot); --d: var(--hot-d); } .buttons { --c: var(--pale); --d: var(--pale-d); } .outside { --c: #ffb9a8; --d: #e2836d; }
+.pad:active, .pad.down, .k:active, .k.on { transform: translateY(.4em); box-shadow: inset 0 .1em .3em rgba(90, 20, 60, .35), 0 .15em 0 var(--d); }
+.pad.sel { outline: .28em solid var(--plum); outline-offset: .28em; } .pad.lit { animation: lit .28s; } @keyframes lit { 0% { background: #fff; } }
+.pad.own::before { content: "you"; position: absolute; right: .75em; top: .75em; }
+.mc-steps { display: grid; grid-template-columns: repeat(16, 1fr); gap: .55em; }
+.st { height: 4.6em; border-radius: .45em; background: #eadfe6; --d: #cdbcc8; box-shadow: inset 0 .14em 0 #fff, 0 .35em 0 var(--d); } .st:nth-child(8n+1), .st:nth-child(8n+2), .st:nth-child(8n+3), .st:nth-child(8n+4) { background: #dfd0da; }
+.st.on { background: var(--c); --d: var(--pink-d); } .st.on.voice { --d: var(--hot-d); } .st.on.buttons { --d: var(--pale-d); } .st.on.outside { --d: #e2836d; } .st.now { transform: translateY(.25em); box-shadow: 0 .1em 0 var(--d), 0 0 0 .22em var(--plum); }
+.mc-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr 1.35fr; gap: 1.3em 1em; padding-bottom: .4em; }
+.k span { font-size: 1.25em; line-height: 1.05; display: block; padding: .3em .5em; } .k { min-height: 4em; } .k[data-a="mic"] { grid-column: 1 / -1; }
+.k.hot { --c: var(--hot); --d: var(--hot-d); } .k.pale { --c: var(--pale); --d: var(--pale-d); } .k.open { grid-column: 1 / -1; --c: var(--lime); --d: #a6b92f; } .k.open span { font-size: 1.6em; }
+.k[data-a="rec"].on, .k[data-a="mic"].on { --c: var(--tomato); --d: #c4472a; animation: bl 1s infinite steps(2); } @keyframes bl { 50% { background: #ffc4b3; } }
+.mc :focus-visible { outline: .28em solid var(--plum); outline-offset: .28em; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .mc-on .machine { place-items: end center; padding: 0 10px max(14px, env(safe-area-inset-bottom)); }
+  .mc-skip { top: 14px; right: 14px; font-size: 21px; }
+  .mc { font-size: min(calc((100vw - 20px) / 100), calc((100dvh - 64px) / 184)); padding: 4em; gap: 3em; border-radius: 4em; grid-template-columns: 1fr 26em; grid-template-rows: none; }
+  .mc-name { grid-column: 1; } .mc-name b { font-size: 11em; } .mc-name span { font-size: 3.6em; margin-top: .5em; }
+  .mc-grill { grid-column: 2; grid-row: 1; height: 16em; }
+  .mc-screen { grid-column: 1 / -1; height: 21em; border-radius: 2em; } .mc-pos { font-size: 11em; } .mc-wave { left: 40em; width: 48em; height: 8em; top: 2.5em; } .mc-say { font-size: 4.3em; } .mc-bpm, .mc-mode { font-size: 3.6em; } .mc-mode { display: none; }
+  .mc-mid { grid-column: 1 / -1; gap: 3.4em; } .mc-pads { grid-template-columns: repeat(4, 1fr); gap: 2.4em; } .mc-pads em { display: none; } .mc-pads .pad { order: 0; height: 13.2em; border-radius: 2em; box-shadow: inset 0 .4em 0 rgba(255, 255, 255, .55), 0 1.3em 0 var(--d); }
+  .pad span { font-size: 3.6em; } .pad kbd { display: none; } .pad::after { width: 2.2em; height: 2.2em; left: 2.4em; bottom: 2.4em; } .pad:active, .pad.down { transform: translateY(1em); box-shadow: 0 .3em 0 var(--d); } .pad.sel { outline-width: .7em; outline-offset: .3em; } .pad.own::before { font-size: 3em; }
+  .mc-steps { grid-template-columns: repeat(8, 1fr); gap: 2em; } .st { height: 7.6em; border-radius: 1.4em; box-shadow: inset 0 .4em 0 #fff, 0 .9em 0 var(--d); } .st.now { box-shadow: 0 .3em 0 var(--d), 0 0 0 .7em var(--plum); }
+  .mc-knobs { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); order: 5; } .kn { gap: 1.2em; } .kn span { font-size: 3.4em; } .dial { width: 12em; height: 12em; box-shadow: 0 1em 0 #c9b8c5; } .dial.volume { box-shadow: 0 1em 0 var(--hot-d); } .dial i::before { width: 1.3em; height: 4em; margin-left: -.65em; top: 1em; }
+  .mc-side { grid-column: 1 / -1; order: 6; grid-template-columns: repeat(5, 1fr); grid-template-rows: none; gap: 3em 2.2em; } .k { min-height: 10.5em; border-radius: 2em; box-shadow: inset 0 .4em 0 rgba(255, 255, 255, .55), 0 1.1em 0 var(--d); } .k span, .k.open span { font-size: 3.5em; padding: .2em; } .k[data-a="mic"] { grid-column: auto; } .k.open { min-height: 11.5em; } .k.open span { font-size: 5em; }
+}
+@media (prefers-reduced-motion: reduce) { .machine.bye { transform: none; opacity: 0; } }
